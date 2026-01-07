@@ -2,12 +2,10 @@
     <div class="bg-gray-50 border-2 border-gray-300 rounded-lg p-6 mb-6">
         <p class="text-gray-700 mb-4">Glissez-déposez les éléments pour les remettre dans le bon ordre :</p>
         <ul id="sortable-list" class="space-y-2">
-            {% for item in enigma.data.items %}
+            {% for item in data.items %}
                 <li class="bg-white border-2 border-gray-300 rounded-lg p-4 cursor-move hover:bg-gray-50 transition flex items-center justify-between" data-id="{{ item.id }}">
                     <span>{{ item.text }}</span>
-                    {% if item.date is defined and item.date %}
-                        <span class="text-sm text-gray-500 font-mono bg-gray-100 px-2 py-1 rounded">{{ item.date }}</span>
-                    {% endif %}
+                    {# Date masquée pour le jeu #}
                 </li>
             {% endfor %}
         </ul>
@@ -29,6 +27,8 @@ const sortable = new Sortable(document.getElementById('sortable-list'), {
 function validateTimeline() {
     const items = document.querySelectorAll('#sortable-list li');
     const order = Array.from(items).map(item => parseInt(item.dataset.id));
+    console.log(order);
+    console.log(items);
 
     fetch('{{ path('play_validate_enigma') }}', {
         method: 'POST',

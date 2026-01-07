@@ -42,7 +42,16 @@
                             <td class="px-6 py-4 font-bold">{{ enigma.order }}</td>
                             <td class="px-6 py-4">{{ enigma.title }}</td>
                             <td class="px-6 py-4">
-                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">{{ enigma.type.label }}</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-semibold uppercase">{{ enigma.type.label }}</span>
+                                <div class="mt-1 text-xs text-gray-500">
+                                    {% if enigma.type.label == 'mcq' %}
+                                        {{ enigma.data.questions|length }} questions
+                                    {% elseif enigma.type.label == 'timeline' %}
+                                        {{ enigma.data.items|length }} événements
+                                    {% elseif enigma.type.label == 'photo' %}
+                                        {{ enigma.data.pairs|length }} paires
+                                    {% endif %}
+                                </div>
                             </td>
                             <td class="px-6 py-4 text-right space-x-2">
                                 <a href="{{ path('admin_enigmas_edit', {id: enigma.id}) }}" class="text-blue-600 hover:text-blue-800">

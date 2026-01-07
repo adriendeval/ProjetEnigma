@@ -47,7 +47,11 @@ class EnigmaType extends AbstractType
                 'class' => Type::class,
                 'choice_label' => 'label',
                 'label' => 'Type d\'énigme',
-                'attr' => ['data-action' => 'change->enigma-form#typeChanged']
+                'help' => '⚠️ Changer le type réinitialisera les données spécifiques de l\'énigme.',
+                'attr' => [
+                    'data-action' => 'change->enigma-form#typeChanged',
+                    'data-enigma-form-target' => 'typeSelect'
+                ]
             ])
             ->add('order', IntegerType::class, [
                 'label' => 'Ordre d\'affichage'

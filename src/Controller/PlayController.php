@@ -68,13 +68,26 @@ class PlayController extends AbstractController
         ]);
 
         if (!$enigma) {
-            throw $this->createNotFoundException('Énigme introuvable');
+            return $this->redirectToRoute('play_finish');
+        }
+
+        $nextEnigma = $enigmaRepository->findOneBy([
+            'game' => $game,
+            'order' => $order + 1
+        ]);
+
+        // Préparer les données pour l'affichage (mélange pour le challenge)
+        $displayData = $enigma->getData();
+        if ($enigma->getType()->getLabel() === 'timeline' && isset($displayData['items'])) {
+            shuffle($displayData['items']);
         }
 
         return $this->render('play/enigma.html.twig', [
             'team' => $team,
             'enigma' => $enigma,
+            'enigmaData' => $displayData,
             'setting' => $setting,
+            'isLast' => !$nextEnigma,
         ]);
     }
 

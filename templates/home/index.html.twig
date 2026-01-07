@@ -47,30 +47,29 @@
 		</div>
 	</div>
 
+	
 	<script>
 		document.addEventListener('DOMContentLoaded', function () {
-const avatarRadios = document.querySelectorAll('input[name=" {{ form.avatar.vars.full_name }}"]');
-const labels = document.querySelectorAll('input[name=" {{ form.avatar.vars.full_name }}"] + img');
+			const avatarRadios = document.querySelectorAll('input[name="{{ form.avatar.vars.full_name }}"]');
 
-function updateSelection() {
-avatarRadios.forEach(radio => {
-const wrapper = radio.closest('label').querySelector('.border-2');
-if (radio.checked) {
-wrapper.classList.remove('border-gray-200');
-wrapper.classList.add('border-blue-500');
-} else {
-wrapper.classList.remove('border-blue-500');
-wrapper.classList.add('border-gray-200');
-}
-});
-}
+			function updateSelection() {
+				avatarRadios.forEach(radio => {
+					const wrapper = radio.closest('label').querySelector('.border-2');
+					if (radio.checked) {
+						wrapper.classList.remove('border-gray-200');
+						wrapper.classList.add('border-blue-500', 'shadow-lg');
+					} else {
+						wrapper.classList.remove('border-blue-500', 'shadow-lg');
+						wrapper.classList.add('border-gray-200');
+					}
+				});
+			}
 
-avatarRadios.forEach(radio => {
-radio.addEventListener('change', updateSelection);
-});
+			avatarRadios.forEach(radio => {
+				radio.addEventListener('change', updateSelection);
+			});
 
-// Initial check in case of reload
-updateSelection();
-});
+			updateSelection();
+		});
 	</script>
 {% endblock %}

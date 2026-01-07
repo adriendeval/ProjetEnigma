@@ -119,6 +119,17 @@ class AdminController extends AbstractController
 
         $enigma = new Enigma();
         $enigma->setGame($game);
+        
+        // Définir l'ordre par défaut à la fin
+        $existingEnigmas = $game->getEnigmas();
+        $maxOrder = 0;
+        foreach ($existingEnigmas as $e) {
+            if ($e->getOrder() > $maxOrder) {
+                $maxOrder = $e->getOrder();
+            }
+        }
+        $enigma->setOrder($maxOrder + 1);
+
         $form = $this->createForm(EnigmaType::class, $enigma);
         $form->handleRequest($request);
 

@@ -16,29 +16,29 @@ class PhotoPairType extends AbstractType
     {
         $builder
             ->add('image1', TextType::class, [
-                'label' => '🖼️ Image 1',
-                'help' => 'Nom du fichier (ex: photo1.jpg) - doit être dans public/images/enigmas/',
+                'label' => '🖼️ Image A (Nom du fichier)',
+                'help' => 'Ex: mon_image.jpg. L\'image doit être déposée dans public/images/enigmas/',
                 'attr' => [
-                    'class' => 'w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500',
-                    'placeholder' => 'photo1.jpg'
+                    'class' => 'w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500',
+                    'placeholder' => 'image_a.jpg'
                 ]
             ])
             ->add('image2', TextType::class, [
-                'label' => '🖼️ Image 2',
-                'help' => 'Nom du fichier (ex: photo2.jpg)',
+                'label' => '🖼️ Image B (Nom du fichier)',
+                'help' => 'Ex: image_generee.png',
                 'attr' => [
-                    'class' => 'w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500',
-                    'placeholder' => 'photo2.jpg'
+                    'class' => 'w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500',
+                    'placeholder' => 'image_b.jpg'
                 ]
             ])
             ->add('correct', ChoiceType::class, [
-                'label' => '✅ Quelle image est la VRAIE photo ? (non générée par IA)',
+                'label' => '✅ Laquelle est la VRAIE photo ?',
                 'choices' => [
-                    'Image 1 est la vraie photo' => 0,
-                    'Image 2 est la vraie photo' => 1,
+                    'L\'image A est la vraie' => 0,
+                    'L\'image B est la vraie' => 1,
                 ],
                 'expanded' => true,
-                'attr' => ['class' => 'flex gap-6']
+                'attr' => ['class' => 'flex gap-8 p-4 bg-green-50 rounded-lg border border-green-200 font-semibold text-green-800']
             ])
         ;
     }

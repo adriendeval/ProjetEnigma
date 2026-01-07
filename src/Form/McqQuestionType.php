@@ -15,33 +15,36 @@ class McqQuestionType extends AbstractType
         $builder
             ->add('question', TextType::class, [
                 'label' => 'Question',
-                'attr' => ['class' => 'w-full mb-2 px-3 py-2 border rounded']
+                'attr' => [
+                    'class' => 'w-full mb-4 px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 transition-colors',
+                    'placeholder' => 'Ex: Quelle est la capitale de la France ?'
+                ]
             ])
             ->add('answer0', TextType::class, [
                 'label' => 'Réponse A',
-                'attr' => ['class' => 'w-full mb-1 px-3 py-2 border rounded']
+                'attr' => ['class' => 'w-full mb-2 px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500']
             ])
             ->add('answer1', TextType::class, [
                 'label' => 'Réponse B',
-                'attr' => ['class' => 'w-full mb-1 px-3 py-2 border rounded']
+                'attr' => ['class' => 'w-full mb-2 px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500']
             ])
             ->add('answer2', TextType::class, [
                 'label' => 'Réponse C',
-                'attr' => ['class' => 'w-full mb-1 px-3 py-2 border rounded']
+                'attr' => ['class' => 'w-full mb-2 px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500']
             ])
             ->add('answer3', TextType::class, [
                 'label' => 'Réponse D',
-                'attr' => ['class' => 'w-full mb-1 px-3 py-2 border rounded']
+                'attr' => ['class' => 'w-full mb-4 px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500']
             ])
             ->add('correct', ChoiceType::class, [
-                'label' => 'Bonne réponse',
+                'label' => '✅ La bonne réponse est :',
                 'choices' => [
                     'Réponse A' => 0,
                     'Réponse B' => 1,
                     'Réponse C' => 2,
                     'Réponse D' => 3,
                 ],
-                'attr' => ['class' => 'w-full mb-2 px-3 py-2 border rounded']
+                'attr' => ['class' => 'w-full px-4 py-2 bg-blue-50 border-2 border-blue-200 rounded-lg font-semibold text-blue-800 cursor-pointer']
             ])
         ;
     }

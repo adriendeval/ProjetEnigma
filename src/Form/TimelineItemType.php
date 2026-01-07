@@ -13,13 +13,19 @@ class TimelineItemType extends AbstractType
     {
         $builder
             ->add('date', TextType::class, [
-                'label' => 'Date (ex: 1950)',
+                'label' => 'Année/Date',
                 'required' => false,
-                'attr' => ['class' => 'w-full mb-2 px-3 py-2 border rounded']
+                'attr' => [
+                    'class' => 'w-full mb-2 px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500',
+                    'placeholder' => 'ex: 1956'
+                ]
             ])
             ->add('text', TextType::class, [
                 'label' => 'Événement',
-                'attr' => ['class' => 'w-full mb-2 px-3 py-2 border rounded']
+                'attr' => [
+                    'class' => 'w-full mb-2 px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500',
+                    'placeholder' => 'Description de l\'événement'
+                ]
             ])
         ;
     }
