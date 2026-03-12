@@ -111,9 +111,9 @@
 									</td>
 									<td class="px-6 py-4 text-center">
 										{% if team.finishedAt %}
-											<span class="bg-green-100 text-green-800 px-3 py-1 rounded font-bold">✅ #{{ team.position }}</span>
+											<span class="bg-green-100 text-green-800 px-3 py-1 rounded font-bold">#{{ team.position }}</span>
 										{% else %}
-											<span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded">⏳ En cours</span>
+											<span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded">En cours</span>
 										{% endif %}
 									</td>
 								{% endif %}
@@ -147,8 +147,8 @@
 		                    <td class="px-6 py-4 text-center font-mono">${team.elapsed}</td>
 		                    <td class="px-6 py-4 text-center">
 		                        ${team.finished 
-		                            ? `<span class="bg-green-100 text-green-800 px-3 py-1 rounded font-bold">✅ #${team.position}</span>`
-		                            : `<span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded">⏳ En cours</span>`
+		                            ? `<span class="bg-green-100 text-green-800 px-3 py-1 rounded font-bold">#${team.position}</span>`
+		                            : `<span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded">En cours</span>`
 		                        }
 		                    </td>
 		                </tr>

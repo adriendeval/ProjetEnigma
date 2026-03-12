@@ -295,11 +295,11 @@ Pour les énigmes de type "photo" :
 
 ### Erreurs à éviter :
 
-- ❌ Questions ambiguës avec plusieurs réponses possibles
-- ❌ JSON mal formaté (utilisez un validateur JSON en ligne)
-- ❌ Chemins d'images incorrects
-- ❌ Ordre trop évident pour les timelines
-- ❌ Énigmes trop longues (max 5-10 minutes par énigme)
+- Questions ambiguës avec plusieurs réponses possibles
+- JSON mal formaté (utilisez un validateur JSON en ligne)
+- Chemins d'images incorrects
+- Ordre trop évident pour les timelines
+- Énigmes trop longues (max 5-10 minutes par énigme)
 
 ---
 

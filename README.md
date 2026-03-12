@@ -2,7 +2,7 @@
 
 Site web complet permettant à des groupes d'élèves de 3ème de participer à un jeu d'énigmes sur le thème de l'Intelligence Artificielle.
 
-## 🎯 Fonctionnalités
+## Fonctionnalités
 
 ### Pour les élèves (sans connexion)
 - **Création d'équipe** : Choisir un nom et un avatar
@@ -23,7 +23,7 @@ Site web complet permettant à des groupes d'élèves de 3ème de participer à 
   - Voir le classement final
   - Terminer la partie
 
-## 🛠️ Technologies utilisées
+## Technologies utilisées
 
 - **Backend** : Symfony 7.4 (PHP 8.3)
 - **Frontend** : Twig + Tailwind CSS (via CDN)
@@ -31,14 +31,14 @@ Site web complet permettant à des groupes d'élèves de 3ème de participer à 
 - **JavaScript** : Vanilla JS + SortableJS pour le drag & drop
 - **Docker** : MySQL via Docker Compose
 
-## 📋 Prérequis
+## Prérequis
 
 - PHP 8.3 ou supérieur
 - Composer
 - Docker et Docker Compose
 - MySQL 8.0
 
-## 🚀 Installation
+## Installation
 
 ### 1. Cloner le projet
 
@@ -82,7 +82,7 @@ Cela créera :
 ### 6. Lancer le serveur de développement
 
 ```bash
-php -S localhost:8000 -t public
+php -S localhost:8000 -t public public/index.php
 ```
 
 ou avec Symfony CLI :
@@ -93,7 +93,7 @@ symfony serve
 
 Accédez à l'application sur `http://localhost:8000`
 
-## 📖 Utilisation
+## Utilisation
 
 ### Côté élèves
 
@@ -113,7 +113,7 @@ Accédez à l'application sur `http://localhost:8000`
 5. Suivez la progression des équipes en temps réel
 6. Terminez la partie quand vous le souhaitez
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```
 ProjetEnigma/
@@ -142,7 +142,7 @@ ProjetEnigma/
 └── compose.yaml        # Configuration Docker
 ```
 
-## 🎮 Types d'énigmes
+## Types d'énigmes
 
 ### 1. Photo (IA ou pas ?)
 
@@ -195,7 +195,7 @@ Questions avec plusieurs réponses possibles, une seule est correcte.
 
 Consultez `docs/GUIDE_ENIGMES.md` pour plus de détails sur la création d'énigmes.
 
-## 🗄️ Configuration de la base de données
+## Configuration de la base de données
 
 Par défaut, le projet utilise MySQL avec les paramètres suivants :
 
@@ -211,21 +211,21 @@ Modifiez le fichier `.env` pour changer ces paramètres :
 DATABASE_URL="mysql://root:root@127.0.0.1:3306/projetenigma?serverVersion=8.0.32&charset=utf8mb4"
 ```
 
-## 🔐 Sécurité
+## Sécurité
 
 - Les élèves ne se connectent jamais (mode équipe avec session PHP)
 - Les professeurs/admins ont des comptes avec rôles (ROLE_PROF, ROLE_ADMIN)
 - Les routes `/admin/*` sont protégées
 - Les mots de passe sont hashés avec bcrypt
 
-## 🎨 Design
+## Design
 
 - **Tailwind CSS** via CDN pour le styling
 - **Design responsive** adapté mobile/tablette/desktop
 - **Couleurs** : Bleu/gris foncé pour un aspect professionnel
 - **SortableJS** pour le drag & drop dans les énigmes timeline
 
-## 📝 Commandes utiles
+## Commandes utiles
 
 ```bash
 # Créer une nouvelle migration
@@ -247,7 +247,7 @@ php bin/console cache:clear
 php bin/console debug:router
 ```
 
-## 🧪 Tests
+## Tests
 
 Pour tester l'application :
 
@@ -257,7 +257,7 @@ Pour tester l'application :
 4. Dans une autre fenêtre/navigateur, jouez en tant qu'équipe
 5. Vérifiez le suivi en temps réel dans l'admin
 
-## 🤝 Contribution
+## Contribution
 
 Pour contribuer au projet :
 
@@ -267,16 +267,16 @@ Pour contribuer au projet :
 4. Pushez vers la branche (`git push origin feature/nouvelle-fonctionnalite`)
 5. Créez une Pull Request
 
-## 📄 Licence
+## Licence
 
 Ce projet est sous licence propriétaire.
 
-## 👨‍💻 Auteurs
+## Auteurs
 
 - Projet développé pour des élèves de 3ème
 - Thème : Intelligence Artificielle
 
-## 🆘 Support
+## Support
 
 Pour toute question ou problème :
 

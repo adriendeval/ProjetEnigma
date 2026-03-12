@@ -18,9 +18,6 @@
     </div>
 
     <div class="text-center">
-        <div class="mb-4">
-            <span class="text-lg">Erreurs : <span id="error-count" class="font-bold text-red-600">0</span> / 2</span>
-        </div>
         <button onclick="validatePhoto()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition">
             Valider mes réponses
         </button>
@@ -29,7 +26,6 @@
 
 <script>
 let answers = {};
-let errors = 0;
 
 function selectImage(pairIndex, imageIndex) {
     answers[pairIndex] = imageIndex;
@@ -40,6 +36,11 @@ function selectImage(pairIndex, imageIndex) {
 }
 
 function validatePhoto() {
+    if (Object.keys(answers).length < {{ data.pairs|length }}) {
+        alert('Veuillez répondre à toutes les paires.');
+        return;
+    }
+
     fetch('{{ path('play_validate_enigma') }}', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -55,16 +56,9 @@ function validatePhoto() {
             document.getElementById('success-section').classList.remove('hidden');
             document.getElementById('photo-enigma').classList.add('hidden');
         } else {
-            errors++;
-            document.getElementById('error-count').textContent = errors;
+            messageEl.className = 'bg-yellow-100 border-l-4 border-yellow-500 p-4';
+            messageEl.innerHTML = '<p class="text-yellow-700">Une ou plusieurs réponses sont incorrectes. Réessayez.</p>';
             
-            if (errors >= 3) {
-                messageEl.className = 'bg-red-100 border-l-4 border-red-500 p-4';
-                messageEl.innerHTML = '<p class="text-red-700">❌ Dommage... <button onclick="location.reload()" class="ml-4 bg-red-600 text-white px-4 py-2 rounded">Réessayer</button></p>';
-            } else {
-                messageEl.className = 'bg-yellow-100 border-l-4 border-yellow-500 p-4';
-                messageEl.innerHTML = '<p class="text-yellow-700">⚠️ Une ou plusieurs réponses sont incorrectes. Réessayez !</p>';
-            }
             messageEl.classList.remove('hidden');
         }
     });

@@ -16,7 +16,7 @@ class PhotoPairType extends AbstractType
     {
         $builder
             ->add('image1', TextType::class, [
-                'label' => '🖼️ Image A (Nom du fichier)',
+                'label' => 'Image A (Nom du fichier)',
                 'help' => 'Ex: mon_image.jpg. L\'image doit être déposée dans public/images/enigmas/',
                 'attr' => [
                     'class' => 'w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500',
@@ -24,7 +24,7 @@ class PhotoPairType extends AbstractType
                 ]
             ])
             ->add('image2', TextType::class, [
-                'label' => '🖼️ Image B (Nom du fichier)',
+                'label' => 'Image B (Nom du fichier)',
                 'help' => 'Ex: image_generee.png',
                 'attr' => [
                     'class' => 'w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500',
@@ -32,7 +32,7 @@ class PhotoPairType extends AbstractType
                 ]
             ])
             ->add('correct', ChoiceType::class, [
-                'label' => '✅ Laquelle est la VRAIE photo ?',
+                'label' => 'Laquelle est la vraie photo ?',
                 'choices' => [
                     'L\'image A est la vraie' => 0,
                     'L\'image B est la vraie' => 1,

@@ -9,11 +9,11 @@
     </div>
 
     <div class="bg-white rounded-lg shadow-lg p-8">
-        <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">🎯 Code Final</h1>
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Code final</h1>
         
         <div class="bg-blue-50 border-l-4 border-blue-500 p-6 mb-8">
             <p class="text-gray-700 text-lg">
-                Vous avez terminé toutes les énigmes ! 🎉<br>
+                Vous avez terminé toutes les énigmes.<br>
                 Saisissez maintenant le code final pour déverrouiller la victoire.
             </p>
         </div>
@@ -27,12 +27,11 @@
             <div id="message" class="mb-6 hidden"></div>
 
             <button onclick="validateFinalCode()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg text-xl transition">
-                🔓 Déverrouiller
+                Envoyer
             </button>
         </div>
 
         <div id="victory-section" class="hidden text-center">
-            <div class="text-6xl mb-4">🏆</div>
             <h2 class="text-4xl font-bold text-green-600 mb-4">Félicitations !</h2>
             <p class="text-2xl text-gray-700 mb-6">Vous avez terminé la partie</p>
             <div class="bg-green-50 border-2 border-green-500 rounded-lg p-6 mb-6">
@@ -58,10 +57,10 @@ function updateTimer() {
     
     const timerEl = document.getElementById('timer');
     const countdownEl = document.getElementById('countdown');
-    countdownEl.textContent = `⏱️ ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    countdownEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
     
     if (timeLeft === 0) {
-        countdownEl.textContent = '⏱️ Temps écoulé !';
+        countdownEl.textContent = 'Temps écoulé !';
         timerEl.classList.remove('from-blue-900', 'to-gray-800');
         timerEl.classList.add('bg-red-600');
     }
@@ -89,7 +88,7 @@ function validateFinalCode() {
             document.getElementById('victory-section').classList.remove('hidden');
         } else {
             messageEl.className = 'bg-red-100 border-l-4 border-red-500 p-4';
-            messageEl.innerHTML = '<p class="text-red-700">❌ ' + data.message + '</p>';
+            messageEl.innerHTML = '<p class="text-red-700">Erreur : ' + data.message + '</p>';
             messageEl.classList.remove('hidden');
         }
     });

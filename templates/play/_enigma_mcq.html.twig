@@ -53,7 +53,7 @@ function validateMcq() {
             document.getElementById('mcq-enigma').classList.add('hidden');
         } else {
             messageEl.className = 'bg-red-100 border-l-4 border-red-500 p-4';
-            messageEl.innerHTML = '<p class="text-red-700">❌ Une ou plusieurs réponses sont incorrectes. Réessayez !</p>';
+            messageEl.innerHTML = '<p class="text-red-700">Une ou plusieurs réponses sont incorrectes. Réessayez.</p>';
             messageEl.classList.remove('hidden');
         }
     });

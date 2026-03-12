@@ -17,12 +17,16 @@ export default class extends Controller {
     }
 
     save() {
+        // Récupérer les items dans l'ordre actuel du DOM
+        const items = this.listTarget.querySelectorAll('[data-selection-target="item"]');
+        
         const data = {
-            enigmas: this.itemTargets.map((item, index) => {
+            enigmas: Array.from(items).map((item, index) => {
+                const checkbox = item.querySelector('input[type="checkbox"]');
                 return {
-                    id: item.dataset.id,
+                    id: parseInt(item.dataset.id),
                     order: index + 1,
-                    isActive: item.querySelector('input[type="checkbox"]').checked
+                    isActive: checkbox ? checkbox.checked : false
                 };
             })
         };
@@ -31,19 +35,28 @@ export default class extends Controller {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                'Accept': 'application/json'
             },
             body: JSON.stringify(data)
         })
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Erreur serveur');
+            }
+            return response.json();
+        })
         .then(data => {
             if (data.success) {
-                // Optional: Show a small success notification
-                console.log('Saved successfully');
+                console.log('Sauvegardé avec succès');
             }
+        })
+        .catch(error => {
+            console.error('Erreur lors de la sauvegarde:', error);
         });
     }
 
     toggle(event) {
-        this.save();
+        // Petit délai pour s'assurer que le checkbox est bien mis à jour
+        setTimeout(() => this.save(), 10);
     }
 }

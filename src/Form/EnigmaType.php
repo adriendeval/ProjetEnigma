@@ -47,7 +47,7 @@ class EnigmaType extends AbstractType
                 'class' => Type::class,
                 'choice_label' => 'label',
                 'label' => 'Type d\'énigme',
-                'help' => '⚠️ Changer le type réinitialisera les données spécifiques de l\'énigme.',
+                'help' => 'Changer le type réinitialisera les données spécifiques de l\'énigme.',
                 'attr' => [
                     'data-action' => 'change->enigma-form#typeChanged',
                     'data-enigma-form-target' => 'typeSelect'
@@ -118,7 +118,6 @@ class EnigmaType extends AbstractType
                 foreach ($questions as $q) {
                     $answers = [
                         $q['answer0'] ?? '',
-                        $q['answer1'] ?? '',
                         $q['answer2'] ?? '',
                         $q['answer3'] ?? ''
                     ];

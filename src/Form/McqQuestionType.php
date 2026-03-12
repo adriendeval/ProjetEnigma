@@ -37,7 +37,7 @@ class McqQuestionType extends AbstractType
                 'attr' => ['class' => 'w-full mb-4 px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500']
             ])
             ->add('correct', ChoiceType::class, [
-                'label' => '✅ La bonne réponse est :',
+                'label' => 'La bonne réponse est :',
                 'choices' => [
                     'Réponse A' => 0,
                     'Réponse B' => 1,

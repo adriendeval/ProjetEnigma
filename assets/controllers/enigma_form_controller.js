@@ -7,6 +7,7 @@ export default class extends Controller {
     connect() {
         this.showCorrectSection();
         this.initSortable();
+        this.setupFormSubmit();
     }
 
     typeChanged() {
@@ -22,6 +23,42 @@ export default class extends Controller {
                     ghostClass: 'bg-blue-100'
                 });
             }
+        });
+    }
+
+    // Renuméroter les champs timeline avant soumission pour préserver l'ordre du drag & drop
+    setupFormSubmit() {
+        const form = this.element.closest('form');
+        if (form) {
+            form.addEventListener('submit', () => {
+                this.reindexTimelineItems();
+            });
+        }
+    }
+
+    reindexTimelineItems() {
+        const holder = document.getElementById('timeline-holder');
+        if (!holder) return;
+
+        const items = holder.querySelectorAll('.item-container');
+        items.forEach((item, newIndex) => {
+            // Trouver tous les inputs dans cet item
+            const inputs = item.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                // Remplacer l'ancien index par le nouveau dans le nom du champ
+                // Format: enigma[timelineItems][X][fieldName]
+                const name = input.getAttribute('name');
+                if (name && name.includes('[timelineItems]')) {
+                    const newName = name.replace(/\[timelineItems\]\[\d+\]/, `[timelineItems][${newIndex}]`);
+                    input.setAttribute('name', newName);
+                }
+                // Aussi pour l'id
+                const id = input.getAttribute('id');
+                if (id && id.includes('timelineItems_')) {
+                    const newId = id.replace(/timelineItems_\d+_/, `timelineItems_${newIndex}_`);
+                    input.setAttribute('id', newId);
+                }
+            });
         });
     }
 

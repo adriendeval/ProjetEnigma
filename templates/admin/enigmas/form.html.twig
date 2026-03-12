@@ -89,7 +89,7 @@
             {# Timeline Section #}
             <div data-enigma-form-target="timelineSection" class="border-t pt-6 mt-6 hidden">
                 <h3 class="text-xl font-bold text-gray-800 mb-4">📅 Événements Timeline</h3>
-                <p class="text-sm text-gray-500 mb-4">Glissez-déposez les éléments pour définir l'ordre chronologique correct.</p>
+                <p class="text-sm text-gray-500 mb-4">Glissez-déposez les éléments pour définir l'ordre chronologique correct. <strong>L'ordre final sera : du plus ancien (en haut) au plus récent (en bas).</strong></p>
                 <div id="timeline-holder" data-enigma-form-target="collectionHolder" data-prototype="{{ form_widget(form.timelineItems.vars.prototype)|e('html_attr') }}" data-index="{{ form.timelineItems.children|length }}">
                     {% for item in form.timelineItems %}
                         <div class="relative bg-gray-50 p-4 pl-12 rounded mb-4 border border-gray-200 item-container">

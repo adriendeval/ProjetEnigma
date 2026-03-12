@@ -2,7 +2,6 @@
 
 namespace App\Controller;
 
-use App\Entity\Game;
 use App\Entity\Team;
 use App\Form\TeamType;
 use App\Repository\GameRepository;
@@ -24,7 +23,10 @@ class HomeController extends AbstractController
         $game = $games[0] ?? null;
 
         if (!$game) {
-            throw $this->createNotFoundException('Aucun jeu disponible');
+            return $this->render('home/index.html.twig', [
+                'form' => null,
+                'game' => null,
+            ]);
         }
 
         $team = new Team();
