@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+{% block title %}Paramètres - ProjetEnigma{% endblock %}
+{% block nav %}
+<nav class="top-nav">
+    <ul>
+        <li><strong>🔐 ProjetEnigma</strong></li>
+    </ul>
+    <ul>
+        <li><a href="{{ path('admin_dashboard') }}">Tableau de bord</a></li>
+        <li><a href="{{ path('admin_enigmas') }}">Énigmes</a></li>
+        <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
+    </ul>
+</nav>
+{% endblock %}
+{% block body %}
+<article style="max-width: 600px; margin: 0 auto;">
+    <header>
+        <h2>⚙️ Paramètres de la partie</h2>
+    </header>
+
+    <form method="post" action="{{ path('admin_settings_save') }}">
+        <label for="title">Titre du jeu</label>
+        <input type="text" id="title" name="title" value="{{ game ? game.title : 'ProjetEnigma' }}" required>
+
+        <label for="welcomeMsg">Message d'accueil</label>
+        <textarea id="welcomeMsg" name="welcomeMsg" rows="4" required>{{ game ? game.welcomeMsg : '' }}</textarea>
+
+        <label for="finalCode">Code secret final</label>
+        <input type="text" id="finalCode" name="finalCode" value="{{ game ? game.finalCode : '3NiGMA' }}" required placeholder="Ex: 3NiGMA">
+        <small>Ce code doit être donné aux équipes après qu'elles ont terminé toutes les énigmes.</small>
+
+        <button type="submit">Sauvegarder</button>
+    </form>
+</article>
+{% endblock %}

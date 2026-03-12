@@ -1,0 +1,38 @@
+{% if teams|length == 0 %}
+    <p><em>Aucune équipe inscrite pour le moment.</em></p>
+{% else %}
+<table>
+    <thead>
+        <tr>
+            <th>Équipe</th>
+            <th>Progression</th>
+            <th>Statut</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for team in teams %}
+        <tr>
+            <td>{{ team.avatar }} <strong>{{ team.name }}</strong></td>
+            <td>
+                {% if team.hasFinished %}
+                    Terminé
+                {% elseif team.game.isStarted %}
+                    {{ team.currentEnigma }} / {{ activeEnigmaCount }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>
+                {% if team.hasFinished %}
+                    <span class="badge badge-success">✅ Terminé (#{{ team.position }})</span>
+                {% elseif team.game.isStarted %}
+                    <span class="badge badge-warning">⚡ En jeu</span>
+                {% else %}
+                    <span class="badge">⏳ En attente</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}

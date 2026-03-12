@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+{% block title %}Bravo ! - ProjetEnigma{% endblock %}
+{% block body %}
+<div style="max-width: 640px; margin: 2rem auto;">
+
+    <article style="text-align: center; padding: 2rem;">
+        {% if team.position == 1 %}
+            <p style="font-size: 4rem;">🥇</p>
+            <h1>1ère place ! Félicitations !</h1>
+        {% elseif team.position == 2 %}
+            <p style="font-size: 4rem;">🥈</p>
+            <h1>2ème place ! Bien joué !</h1>
+        {% elseif team.position == 3 %}
+            <p style="font-size: 4rem;">🥉</p>
+            <h1>3ème place ! Super travail !</h1>
+        {% else %}
+            <p style="font-size: 4rem;">🎉</p>
+            <h1>{{ team.position }}ème place ! Bravo !</h1>
+        {% endif %}
+
+        <p>Équipe <strong>{{ team.avatar }} {{ team.name }}</strong></p>
+    </article>
+
+    {% if finishedTeams|length > 1 %}
+    <article>
+        <header><h3>🏆 Classement actuel</h3></header>
+        <table>
+            <thead>
+                <tr><th>Position</th><th>Équipe</th></tr>
+            </thead>
+            <tbody>
+                {% for t in finishedTeams %}
+                <tr {% if t.id == team.id %}style="font-weight: bold; background: var(--pico-card-sectioning-background-color);"{% endif %}>
+                    <td>
+                        {% if t.position == 1 %}🥇
+                        {% elseif t.position == 2 %}🥈
+                        {% elseif t.position == 3 %}🥉
+                        {% else %}{{ t.position }}ème
+                        {% endif %}
+                    </td>
+                    <td>{{ t.avatar }} {{ t.name }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+    {% endif %}
+
+    <article>
+        <header><h3>💡 À propos de la machine Enigma</h3></header>
+        <p>
+            La <strong>machine Enigma</strong> était une machine de chiffrement utilisée par l'Allemagne nazie pendant la Seconde Guerre mondiale pour protéger leurs communications militaires. Elle fonctionnait grâce à un système de rotors qui substituaient chaque lettre par une autre, rendant le code pratiquement impossible à déchiffrer... jusqu'à Alan Turing.
+        </p>
+        <p>
+            <strong>Alan Turing</strong> (1912–1954) était un mathématicien et informaticien britannique. Il a dirigé l'équipe de Bletchley Park qui a réussi à casser le code Enigma, contribuant significativement à la victoire des Alliés. Son travail a également posé les bases de l'informatique moderne et de l'intelligence artificielle.
+        </p>
+        <p>
+            En 1950, Turing a proposé le célèbre <strong>Test de Turing</strong> : si une machine peut avoir une conversation indiscernable de celle d'un être humain, alors on peut dire qu'elle "pense". Ce test est encore aujourd'hui un concept fondamental en intelligence artificielle.
+        </p>
+        <p>
+            Alan Turing est considéré comme le <strong>père de l'informatique</strong>. Son portrait figure sur le billet de 50 livres sterling britannique depuis 2021.
+        </p>
+    </article>
+
+</div>
+{% endblock %}

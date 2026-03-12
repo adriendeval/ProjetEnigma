@@ -1,31 +1,120 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}Dashboard Admin - Projet Enigma{% endblock %}
-
+{% block title %}Tableau de bord - ProjetEnigma{% endblock %}
+{% block nav %}
+<nav class="top-nav">
+    <ul>
+        <li><strong>🔐 ProjetEnigma</strong></li>
+    </ul>
+    <ul>
+        <li><a href="{{ path('admin_enigmas') }}">Énigmes ({{ activeEnigmaCount }} actives)</a></li>
+        <li><a href="{{ path('admin_settings') }}">Paramètres</a></li>
+        <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
+    </ul>
+</nav>
+{% endblock %}
 {% block body %}
-<div class="max-w-6xl mx-auto">
-    <h1 class="text-4xl font-bold text-gray-800 mb-8">Dashboard Admin</h1>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <a href="{{ path('admin_games') }}" class="bg-white rounded-lg shadow p-6 hover:shadow-md transition">
-            <h2 class="text-xl font-bold text-gray-800 mb-2">Thèmes</h2>
-            <p class="text-gray-600">Gérer les thèmes de jeu <i class="fi fi-rs-arrow-circle-right"></i></p>
-        </a>
-
-        <a href="{{ path('admin_session') }}" class="bg-white rounded-lg shadow p-6 hover:shadow-md transition">
-            <h2 class="text-xl font-bold text-gray-800 mb-2">Session de jeu</h2>
-            <p class="text-gray-600">Lancer et gérer une partie <i class="fi fi-rs-arrow-circle-right"></i></p>
-        </a>
-
-        <div class="bg-white rounded-lg shadow p-6">
-            <h2 class="text-xl font-bold text-gray-800 mb-2"><i class="fi fi-rr-user"></i> Utilisateur</h2>
-            <p class="text-gray-600">{{ app.user.email }}</p>
-        </div>
-    </div>
-
-    <div class="mt-8 bg-gray-100 p-6 rounded-lg">
-        <h3 class="text-lg font-semibold text-gray-800 mb-2">Bienvenue sur Projet Enigma</h3>
-        <p class="text-gray-700">Utilisez ce dashboard pour gérer vos thèmes, créer des énigmes et lancer des sessions de jeu avec vos élèves.</p>
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+    <hgroup>
+        <h2>Tableau de bord</h2>
+        <p>{{ game.title }}</p>
+    </hgroup>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        {% if not game.isStarted %}
+            <form method="post" action="{{ path('admin_start_game') }}" style="margin:0;">
+                <button type="submit" style="margin:0;">▶ Lancer la partie</button>
+            </form>
+        {% else %}
+            <form method="post" action="{{ path('admin_stop_game') }}" style="margin:0;">
+                <button type="submit" class="secondary" style="margin:0;">⏹ Arrêter</button>
+            </form>
+        {% endif %}
+        <form method="post" action="{{ path('admin_reset_game') }}" style="margin:0;" onsubmit="return confirm('Réinitialiser la session ? Toutes les équipes seront supprimées.');">
+            <button type="submit" class="contrast outline" style="margin:0;">🔄 Réinitialiser</button>
+        </form>
+        <button onclick="refreshTeams()" class="outline" style="margin:0;">↺ Actualiser</button>
     </div>
 </div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+    <article style="text-align:center; padding:1rem;">
+        <strong style="font-size:2rem;">{{ teams|length }}</strong>
+        <p style="margin:0;">Équipes inscrites</p>
+    </article>
+    <article style="text-align:center; padding:1rem;">
+        <strong style="font-size:2rem;">{{ finishedTeams|length }}</strong>
+        <p style="margin:0;">Équipes finies</p>
+    </article>
+    <article style="text-align:center; padding:1rem;">
+        <strong style="font-size:2rem;">{{ activeEnigmaCount }}</strong>
+        <p style="margin:0;">Énigmes actives</p>
+    </article>
+    <article style="text-align:center; padding:1rem;">
+        <strong style="font-size:2rem; color: {% if game.isStarted %}var(--pico-color-green-500){% else %}var(--pico-color-yellow-500){% endif %};">
+            {% if game.isStarted %}EN JEU{% else %}EN ATTENTE{% endif %}
+        </strong>
+        <p style="margin:0;">Statut</p>
+    </article>
+</div>
+
+{% if finishedTeams|length > 0 %}
+<article>
+    <header><h3>🏆 Classement</h3></header>
+    <table>
+        <thead><tr><th>Position</th><th>Équipe</th><th>Terminé à</th></tr></thead>
+        <tbody>
+            {% for team in finishedTeams %}
+            <tr>
+                <td>
+                    {% if team.position == 1 %}🥇
+                    {% elseif team.position == 2 %}🥈
+                    {% elseif team.position == 3 %}🥉
+                    {% else %}{{ team.position }}ème
+                    {% endif %}
+                </td>
+                <td>{{ team.avatar }} {{ team.name }}</td>
+                <td>{{ team.finishedAt|date('H:i:s') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</article>
+{% endif %}
+
+<article>
+    <header><h3>👥 Équipes <span id="teams-count">({{ teams|length }})</span></h3></header>
+    <div id="teams-table-wrapper">
+        {% include 'admin/_teams_table.html.twig' with {'teams': teams, 'activeEnigmaCount': activeEnigmaCount} %}
+    </div>
+</article>
+
+<script>
+function refreshTeams() {
+    fetch('/admin/teams-status')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            document.getElementById('teams-count').textContent = '(' + data.teams.length + ')';
+            var html = '<table><thead><tr><th>Équipe</th><th>Progression</th><th>Statut</th></tr></thead><tbody>';
+            data.teams.forEach(function(team) {
+                var status = team.finished
+                    ? '<span class="badge badge-success">✅ Terminé (#' + team.position + ')</span>'
+                    : (data.started ? '<span class="badge badge-warning">⚡ En jeu (' + team.currentEnigma + '/' + data.activeEnigmaCount + ')</span>'
+                                    : '<span class="badge">⏳ En attente</span>');
+                html += '<tr><td>' + team.avatar + ' <strong>' + escHtml(team.name) + '</strong></td>';
+                html += '<td>' + (data.started && !team.finished ? team.currentEnigma + '/' + data.activeEnigmaCount : '-') + '</td>';
+                html += '<td>' + status + '</td></tr>';
+            });
+            html += '</tbody></table>';
+            document.getElementById('teams-table-wrapper').innerHTML = html;
+        })
+        .catch(function() {});
+}
+
+function escHtml(text) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(text));
+    return div.innerHTML;
+}
+
+setInterval(refreshTeams, 10000);
+</script>
 {% endblock %}

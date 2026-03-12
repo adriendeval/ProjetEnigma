@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+{% block title %}Tableau de bord - ProjetEnigma{% endblock %}
+{% block nav %}
+<nav class="top-nav">
+    <ul>
+        <li><strong>🔐 ProjetEnigma</strong></li>
+    </ul>
+    <ul>
+        <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
+    </ul>
+</nav>
+{% endblock %}
+{% block body %}
+<article style="text-align:center; max-width:480px; margin: 4rem auto;">
+    <h2>Aucune partie configurée</h2>
+    <p>Commencez par configurer une partie.</p>
+    <a href="{{ path('admin_settings') }}" role="button">Configurer la partie</a>
+</article>
+{% endblock %}

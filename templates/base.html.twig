@@ -1,89 +1,42 @@
 <!DOCTYPE html>
-<html lang="fr">
-	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>
-			{% block title %}Projet Enigma
-			{% endblock %}
-		</title>
-		<script src="https://cdn.tailwindcss.com"></script>
-		<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
-		<link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-straight/css/uicons-regular-straight.css'>
-		<link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-straight/css/uicons-solid-straight.css'>
-		<link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ProjetEnigma{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+        body { min-height: 100vh; }
+        .flash-success { color: var(--pico-color-green-500); }
+        .flash-error { color: var(--pico-color-red-500); }
+        nav.top-nav { padding: 0.75rem 1rem; background: var(--pico-card-background-color); border-bottom: 1px solid var(--pico-card-border-color); margin-bottom: 2rem; }
+        nav.top-nav ul { margin: 0; padding: 0; }
+        .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: bold; }
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .enigma-card { border: 2px solid var(--pico-card-border-color); border-radius: var(--pico-border-radius); padding: 2rem; }
+        .progress-bar { width: 100%; background: var(--pico-card-border-color); border-radius: 999px; height: 0.5rem; margin: 0.5rem 0; }
+        .progress-fill { height: 100%; border-radius: 999px; background: var(--pico-color-primary); transition: width 0.3s; }
+        table td, table th { vertical-align: middle; }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+    {% block nav %}{% endblock %}
 
-		{{ importmap('app') }}
+    <main class="container">
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div role="alert" class="flash-{{ type }}">
+                    <p>{{ message }}</p>
+                </div>
+            {% endfor %}
+        {% endfor %}
 
-		<style>
-			{% block stylesheets %}
-				@import url('https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&display=swap');
+        {% block body %}{% endblock %}
+    </main>
 
-				body {
-					font-family: 'Chivo', sans-serif;
-				}
-
-				* {
-					outline: none;
-				}
-
-				i.fi {
-					vertical-align: middle;
-					top: 1px;
-					position: relative;
-				}
-			{% endblock %}
-		</style>
-
-	</head>
-	<body class="bg-gray-50 min-h-screen flex flex-col">
-		<nav class="bg-white text-gray-800 shadow-sm">
-			<div class="container mx-auto px-4 py-3">
-				<div class="flex justify-between items-center">
-					<a href="{{ path('home') }}" class="text-xl font-semibold">Projet Enigma</a>
-					<div class="space-x-4">
-						{% if app.user %}
-							<a href="{{ path('admin_dashboard') }}" class="text-gray-600 hover:text-blue-600">
-								<i class="fi fi-rs-dashboard"></i>
-								Tableau de bord</a>
-							<a href="{{ path('logout') }}" class="text-gray-600 hover:text-red-600">
-								<i class="fi fi-rs-sign-out-alt"></i>
-								Déconnexion</a>
-						{% else %}
-							<a href="{{ path('login') }}" class="text-gray-600 hover:text-blue-600">
-								<i class="fi fi-rs-sign-in-alt"></i>
-								Connexion Admin</a>
-						{% endif %}
-					</div>
-				</div>
-			</div>
-		</nav>
-
-		<main class="flex-grow container mx-auto px-4 py-8">
-			{% for message in app.flashes('success') %}
-				<div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-					{{ message }}
-				</div>
-			{% endfor %}
-
-			{% for message in app.flashes('error') %}
-				<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-					{{ message }}
-				</div>
-			{% endfor %}
-
-			{% block body %}{% endblock %}
-		</main>
-
-		<footer class="bg-gray-100 text-gray-600 py-4 mt-auto">
-			<div class="container mx-auto px-4 text-center">
-				<p>&copy;
-					{{ "now"|date("Y") }}
-					Projet Enigma</p>
-			</div>
-		</footer>
-
-		{% block javascripts %}{% endblock %}
-	</body>
+    {% block javascripts %}{% endblock %}
+</body>
 </html>

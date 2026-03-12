@@ -5,7 +5,6 @@ namespace App\Entity;
 use App\Repository\GameRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: GameRepository::class)]
@@ -19,19 +18,23 @@ class Game
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
-    #[ORM\Column(type: Types::TEXT)]
+    #[ORM\Column(type: 'text')]
     private ?string $welcomeMsg = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $welcomeImg = null;
+    private ?string $finalCode = null;
 
-    #[ORM\OneToOne(mappedBy: 'game', cascade: ['persist', 'remove'])]
-    private ?Setting $setting = null;
+    #[ORM\Column]
+    private bool $isStarted = false;
 
-    #[ORM\OneToMany(targetEntity: Enigma::class, mappedBy: 'game', orphanRemoval: true)]
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $startedAt = null;
+
+    #[ORM\OneToMany(targetEntity: Enigma::class, mappedBy: 'game', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OrderBy(['orderNum' => 'ASC'])]
     private Collection $enigmas;
 
-    #[ORM\OneToMany(targetEntity: Team::class, mappedBy: 'game', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Team::class, mappedBy: 'game', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $teams;
 
     public function __construct()
@@ -40,112 +43,18 @@ class Game
         $this->teams = new ArrayCollection();
     }
 
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
-
-    public function getTitle(): ?string
-    {
-        return $this->title;
-    }
-
-    public function setTitle(string $title): static
-    {
-        $this->title = $title;
-
-        return $this;
-    }
-
-    public function getWelcomeMsg(): ?string
-    {
-        return $this->welcomeMsg;
-    }
-
-    public function setWelcomeMsg(string $welcomeMsg): static
-    {
-        $this->welcomeMsg = $welcomeMsg;
-
-        return $this;
-    }
-
-    public function getWelcomeImg(): ?string
-    {
-        return $this->welcomeImg;
-    }
-
-    public function setWelcomeImg(string $welcomeImg): static
-    {
-        $this->welcomeImg = $welcomeImg;
-
-        return $this;
-    }
-
-    public function getSetting(): ?Setting
-    {
-        return $this->setting;
-    }
-
-    public function setSetting(Setting $setting): static
-    {
-        if ($setting->getGame() !== $this) {
-            $setting->setGame($this);
-        }
-
-        $this->setting = $setting;
-
-        return $this;
-    }
-
-    public function getEnigmas(): Collection
-    {
-        return $this->enigmas;
-    }
-
-    public function addEnigma(Enigma $enigma): static
-    {
-        if (!$this->enigmas->contains($enigma)) {
-            $this->enigmas->add($enigma);
-            $enigma->setGame($this);
-        }
-
-        return $this;
-    }
-
-    public function removeEnigma(Enigma $enigma): static
-    {
-        if ($this->enigmas->removeElement($enigma)) {
-            if ($enigma->getGame() === $this) {
-                $enigma->setGame(null);
-            }
-        }
-
-        return $this;
-    }
-
-    public function getTeams(): Collection
-    {
-        return $this->teams;
-    }
-
-    public function addTeam(Team $team): static
-    {
-        if (!$this->teams->contains($team)) {
-            $this->teams->add($team);
-            $team->setGame($this);
-        }
-
-        return $this;
-    }
-
-    public function removeTeam(Team $team): static
-    {
-        if ($this->teams->removeElement($team)) {
-            if ($team->getGame() === $this) {
-                $team->setGame(null);
-            }
-        }
-
-        return $this;
-    }
+    public function getId(): ?int { return $this->id; }
+    public function getTitle(): ?string { return $this->title; }
+    public function setTitle(string $title): static { $this->title = $title; return $this; }
+    public function getWelcomeMsg(): ?string { return $this->welcomeMsg; }
+    public function setWelcomeMsg(string $welcomeMsg): static { $this->welcomeMsg = $welcomeMsg; return $this; }
+    public function getFinalCode(): ?string { return $this->finalCode; }
+    public function setFinalCode(string $finalCode): static { $this->finalCode = $finalCode; return $this; }
+    public function isStarted(): bool { return $this->isStarted; }
+    public function setIsStarted(bool $isStarted): static { $this->isStarted = $isStarted; return $this; }
+    public function getStartedAt(): ?\DateTimeImmutable { return $this->startedAt; }
+    public function setStartedAt(?\DateTimeImmutable $startedAt): static { $this->startedAt = $startedAt; return $this; }
+    public function getEnigmas(): Collection { return $this->enigmas; }
+    public function getActiveEnigmas(): Collection { return $this->enigmas->filter(fn($e) => $e->isActive()); }
+    public function getTeams(): Collection { return $this->teams; }
 }
