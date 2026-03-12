@@ -43,18 +43,83 @@ class Game
         $this->teams = new ArrayCollection();
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getTitle(): ?string { return $this->title; }
-    public function setTitle(string $title): static { $this->title = $title; return $this; }
-    public function getWelcomeMsg(): ?string { return $this->welcomeMsg; }
-    public function setWelcomeMsg(string $welcomeMsg): static { $this->welcomeMsg = $welcomeMsg; return $this; }
-    public function getFinalCode(): ?string { return $this->finalCode; }
-    public function setFinalCode(string $finalCode): static { $this->finalCode = $finalCode; return $this; }
-    public function isStarted(): bool { return $this->isStarted; }
-    public function setIsStarted(bool $isStarted): static { $this->isStarted = $isStarted; return $this; }
-    public function getStartedAt(): ?\DateTimeImmutable { return $this->startedAt; }
-    public function setStartedAt(?\DateTimeImmutable $startedAt): static { $this->startedAt = $startedAt; return $this; }
-    public function getEnigmas(): Collection { return $this->enigmas; }
-    public function getActiveEnigmas(): Collection { return $this->enigmas->filter(fn($e) => $e->isActive()); }
-    public function getTeams(): Collection { return $this->teams; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(string $title): static
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    public function getWelcomeMsg(): ?string
+    {
+        return $this->welcomeMsg;
+    }
+
+    public function setWelcomeMsg(string $welcomeMsg): static
+    {
+        $this->welcomeMsg = $welcomeMsg;
+
+        return $this;
+    }
+
+    public function getFinalCode(): ?string
+    {
+        return $this->finalCode;
+    }
+
+    public function setFinalCode(string $finalCode): static
+    {
+        $this->finalCode = $finalCode;
+
+        return $this;
+    }
+
+    public function isStarted(): bool
+    {
+        return $this->isStarted;
+    }
+
+    public function setIsStarted(bool $isStarted): static
+    {
+        $this->isStarted = $isStarted;
+
+        return $this;
+    }
+
+    public function getStartedAt(): ?\DateTimeImmutable
+    {
+        return $this->startedAt;
+    }
+
+    public function setStartedAt(?\DateTimeImmutable $startedAt): static
+    {
+        $this->startedAt = $startedAt;
+
+        return $this;
+    }
+
+    public function getEnigmas(): Collection
+    {
+        return $this->enigmas;
+    }
+
+    public function getActiveEnigmas(): Collection
+    {
+        return $this->enigmas->filter(fn($e) => $e->isActive());
+    }
+
+    public function getTeams(): Collection
+    {
+        return $this->teams;
+    }
 }

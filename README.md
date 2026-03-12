@@ -1,42 +1,35 @@
-# Projet Enigma - Site d'énigmes pédagogiques
+# ProjetEnigma
 
-Site web complet permettant à des groupes d'élèves de 3ème de participer à un jeu d'énigmes sur le thème de l'Intelligence Artificielle.
+Jeu d'énigmes pédagogique sur l'Intelligence Artificielle pour des élèves de 3ème, lors d'une journée de découverte du BTS SIO.
 
 ## 🎯 Fonctionnalités
 
-### Pour les élèves (sans connexion)
-- **Création d'équipe** : Choisir un nom et un avatar
-- **Salle d'attente** : Attendre le lancement par le professeur
-- **Jeu d'énigmes** : 
-  - Énigmes "photo" (identifier les images non-générées par IA)
-  - Énigmes "timeline" (remettre des événements dans l'ordre)
-  - Énigmes "mcq" (questions à choix multiples)
-- **Chronomètre en direct** (25 minutes par défaut)
-- **Code final** pour terminer et être classé
+### Pour les élèves (sans connexion requise)
+- **Création d'équipe** : Choisir un nom et un avatar (emoji)
+- **Salle d'attente** : Mise à jour automatique toutes les 5 secondes
+- **Jeu d'énigmes** : Questions/réponses textuelles avec indice optionnel
+- **Code final** : Code secret remis par le prof pour valider le score
+- **Page de félicitations** : Classement + explication sur la machine Enigma d'Alan Turing
 
-### Pour les professeurs (avec connexion)
-- **Gestion des thèmes** : Créer et modifier des jeux
-- **Gestion des énigmes** : Ajouter, modifier, supprimer des énigmes
-- **Session de jeu** : 
-  - Lancer une partie
-  - Suivre les équipes en temps réel
-  - Voir le classement final
-  - Terminer la partie
+### Pour les professeurs (connexion requise)
+- **Tableau de bord** : Suivi en temps réel des équipes (progression, statut)
+- **Lancer / Arrêter / Réinitialiser** la partie en un clic
+- **Gestion des énigmes** : Créer, modifier, activer/désactiver, supprimer
+- **Paramètres** : Titre du jeu, message d'accueil, code secret final
 
-## 🛠️ Technologies utilisées
+## 🛠️ Technologies
 
-- **Backend** : Symfony 7.4 (PHP 8.3)
-- **Frontend** : Twig + Tailwind CSS (via CDN)
-- **Database** : MySQL 8.0
-- **JavaScript** : Vanilla JS + SortableJS pour le drag & drop
-- **Docker** : MySQL via Docker Compose
+- **Backend** : Symfony 7.4 (PHP 8.2+)
+- **Base de données** : SQLite (aucun serveur requis)
+- **Frontend** : Twig + [PicoCSS](https://picocss.com) (via CDN)
+- **JavaScript** : Vanilla JS minimal (polling toutes les 5/10 secondes)
+
+> **Pourquoi SQLite ?** Pour cet usage (session de 30-40 min, ~20 équipes max en réseau local), SQLite est parfait : aucune configuration de serveur, fichier unique, et largement suffisant en termes de performances et de sécurité.
 
 ## 📋 Prérequis
 
-- PHP 8.3 ou supérieur
+- PHP 8.2 ou supérieur (avec extension `pdo_sqlite`)
 - Composer
-- Docker et Docker Compose
-- MySQL 8.0
 
 ## 🚀 Installation
 
@@ -53,42 +46,22 @@ cd ProjetEnigma
 composer install
 ```
 
-### 3. Démarrer MySQL
+### 3. Créer la base de données et charger les données initiales
 
 ```bash
-docker compose up -d
-```
-
-### 4. Créer la base de données
-
-```bash
-php bin/console doctrine:database:create
-php bin/console doctrine:migrations:migrate
-```
-
-### 5. Charger les données de démonstration
-
-```bash
-php bin/console doctrine:fixtures:load
+php bin/console doctrine:migrations:migrate --no-interaction
+php bin/console doctrine:fixtures:load --no-interaction
 ```
 
 Cela créera :
-- Un utilisateur admin : `admin@enigma.fr` / `admin123`
-- 3 types d'énigmes (photo, timeline, mcq)
-- 1 thème : "L'Intelligence Artificielle"
-- 3 énigmes de démonstration
-- 8 avatars
+- Un compte professeur : `prof@enigma.fr` / `prof123`
+- 5 énigmes de démonstration sur le thème IA & Alan Turing
+- Le code secret par défaut : `3NiGMA`
 
-### 6. Lancer le serveur de développement
+### 4. Lancer le serveur de développement
 
 ```bash
 php -S localhost:8000 -t public
-```
-
-ou avec Symfony CLI :
-
-```bash
-symfony serve
 ```
 
 Accédez à l'application sur `http://localhost:8000`
@@ -97,147 +70,65 @@ Accédez à l'application sur `http://localhost:8000`
 
 ### Côté élèves
 
-1. Visitez `/` pour créer une équipe
-2. Choisissez un nom d'équipe et un avatar
-3. Attendez sur la page `/waiting` que le professeur lance la partie
-4. Une fois lancée, lisez les règles sur `/play`
-5. Résolvez les énigmes une par une `/play/enigma/{order}`
-6. Entrez le code final sur `/play/finish` pour terminer
+1. Visitez `/` pour créer une équipe (nom + avatar)
+2. Attendez sur la page de salle d'attente
+3. Une fois la partie lancée, résolvez les énigmes une par une
+4. Demandez le code secret au professeur et entrez-le pour valider votre rang
+5. Lisez la page de félicitations sur la machine Enigma !
 
-### Côté professeurs
+### Côté professeur
 
-1. Connectez-vous sur `/login` avec `admin@enigma.fr` / `admin123`
-2. Accédez au dashboard `/admin`
-3. Gérez vos thèmes et énigmes
-4. Lancez une session de jeu sur `/admin/session`
-5. Suivez la progression des équipes en temps réel
-6. Terminez la partie quand vous le souhaitez
+1. Connectez-vous sur `/login` avec `prof@enigma.fr` / `prof123`
+2. Configurez vos énigmes via `/admin/enigmas` (activer/désactiver selon le temps disponible)
+3. Modifiez les paramètres du jeu (titre, message, code) via `/admin/settings`
+4. Lancez la partie depuis le tableau de bord `/admin`
+5. Suivez la progression des équipes, actualisez manuellement ou auto toutes les 10s
 
 ## 📁 Structure du projet
 
 ```
 ProjetEnigma/
 ├── config/               # Configuration Symfony
-├── docs/                 # Documentation
-│   └── GUIDE_ENIGMES.md # Guide de création d'énigmes
 ├── migrations/           # Migrations de base de données
-├── public/               # Fichiers publics
-│   ├── images/
-│   │   ├── avatars/     # Avatars des équipes
-│   │   ├── enigmas/     # Images pour les énigmes
-│   │   └── games/       # Images de bienvenue
-│   └── index.php
+├── public/               # Fichiers publics (index.php, images)
 ├── src/
-│   ├── Controller/      # Contrôleurs
-│   ├── Entity/          # Entités Doctrine
-│   ├── Form/            # Formulaires
-│   ├── Repository/      # Repositories
-│   └── DataFixtures/    # Fixtures
-├── templates/           # Templates Twig
-│   ├── admin/          # Templates admin
-│   ├── home/           # Page d'accueil et attente
-│   ├── play/           # Pages de jeu
-│   ├── security/       # Login/Register
-│   └── base.html.twig  # Template de base
-└── compose.yaml        # Configuration Docker
+│   ├── Controller/       # HomeController, AdminController, SecurityController
+│   ├── Entity/           # User, Game, Enigma, Team
+│   ├── Repository/       # Repositories Doctrine
+│   └── DataFixtures/     # Données initiales
+├── templates/
+│   ├── admin/            # Dashboard, énigmes, paramètres
+│   ├── home/             # Accueil, salle d'attente
+│   ├── play/             # Énigmes, finish, félicitations
+│   ├── security/         # Login
+│   └── base.html.twig    # Template de base (PicoCSS)
+└── var/data.db           # Base de données SQLite
 ```
 
-## 🎮 Types d'énigmes
+## 🗄️ Schéma de la base de données
 
-### 1. Photo (IA ou pas ?)
-
-Les élèves doivent identifier quelle image n'a **pas** été générée par une IA parmi des paires d'images.
-
-**Format JSON** :
-```json
-{
-  "pairs": [
-    {
-      "id": 0,
-      "image1": "pair1-real.jpg",
-      "image2": "pair1-ai.jpg",
-      "correct": 0
-    }
-  ]
-}
-```
-
-### 2. Timeline (Ordre chronologique)
-
-Les élèves doivent remettre des éléments dans le bon ordre en utilisant le drag & drop.
-
-**Format JSON** :
-```json
-{
-  "items": [
-    {"id": 1, "text": "Premier événement"},
-    {"id": 2, "text": "Deuxième événement"}
-  ]
-}
-```
-
-### 3. MCQ (Questions à choix multiples)
-
-Questions avec plusieurs réponses possibles, une seule est correcte.
-
-**Format JSON** :
-```json
-{
-  "questions": [
-    {
-      "question": "Question ?",
-      "answers": ["Réponse A", "Réponse B", "Réponse C"],
-      "correct": 1
-    }
-  ]
-}
-```
-
-Consultez `docs/GUIDE_ENIGMES.md` pour plus de détails sur la création d'énigmes.
-
-## 🗄️ Configuration de la base de données
-
-Par défaut, le projet utilise MySQL avec les paramètres suivants :
-
-- **Host** : localhost
-- **Port** : 3306
-- **User** : root
-- **Password** : root
-- **Database** : projetenigma
-
-Modifiez le fichier `.env` pour changer ces paramètres :
-
-```env
-DATABASE_URL="mysql://root:root@127.0.0.1:3306/projetenigma?serverVersion=8.0.32&charset=utf8mb4"
-```
+| Table    | Description |
+|----------|-------------|
+| `user`   | Comptes professeurs (email, mot de passe, rôle ROLE_ADMIN) |
+| `game`   | Configuration de la partie (titre, message, code, statut) |
+| `enigma` | Énigmes (titre, consigne, réponse, indice, ordre, actif) |
+| `team`   | Équipes d'élèves (nom, avatar, progression, position finale) |
 
 ## 🔐 Sécurité
 
-- Les élèves ne se connectent jamais (mode équipe avec session PHP)
-- Les professeurs/admins ont des comptes avec rôles (ROLE_PROF, ROLE_ADMIN)
-- Les routes `/admin/*` sont protégées
-- Les mots de passe sont hashés avec bcrypt
-
-## 🎨 Design
-
-- **Tailwind CSS** via CDN pour le styling
-- **Design responsive** adapté mobile/tablette/desktop
-- **Couleurs** : Bleu/gris foncé pour un aspect professionnel
-- **SortableJS** pour le drag & drop dans les énigmes timeline
+- Les élèves ne se connectent jamais (équipe identifiée par session PHP)
+- Les professeurs ont des comptes protégés avec `ROLE_ADMIN`
+- Toutes les routes `/admin/*` sont protégées par le pare-feu Symfony
+- Mots de passe hashés avec bcrypt (auto)
+- Protection CSRF sur le formulaire de connexion
 
 ## 📝 Commandes utiles
 
 ```bash
-# Créer une nouvelle migration
-php bin/console make:migration
-
 # Exécuter les migrations
 php bin/console doctrine:migrations:migrate
 
-# Créer un nouvel utilisateur admin
-php bin/console make:user
-
-# Charger les fixtures
+# Charger les données initiales
 php bin/console doctrine:fixtures:load
 
 # Vider le cache
@@ -247,43 +138,6 @@ php bin/console cache:clear
 php bin/console debug:router
 ```
 
-## 🧪 Tests
-
-Pour tester l'application :
-
-1. Créez plusieurs équipes sur la page d'accueil
-2. Connectez-vous en tant qu'admin
-3. Lancez une session de jeu avec un code final
-4. Dans une autre fenêtre/navigateur, jouez en tant qu'équipe
-5. Vérifiez le suivi en temps réel dans l'admin
-
-## 🤝 Contribution
-
-Pour contribuer au projet :
-
-1. Fork le projet
-2. Créez une branche (`git checkout -b feature/nouvelle-fonctionnalite`)
-3. Committez vos changements (`git commit -am 'Ajout d'une nouvelle fonctionnalité'`)
-4. Pushez vers la branche (`git push origin feature/nouvelle-fonctionnalite`)
-5. Créez une Pull Request
-
-## 📄 Licence
-
-Ce projet est sous licence propriétaire.
-
-## 👨‍💻 Auteurs
-
-- Projet développé pour des élèves de 3ème
-- Thème : Intelligence Artificielle
-
 ## 🆘 Support
 
-Pour toute question ou problème :
-
-1. Consultez le fichier `docs/GUIDE_ENIGMES.md`
-2. Vérifiez les logs Symfony dans `var/log/`
-3. Vérifiez que MySQL est bien démarré avec `docker compose ps`
-
----
-
-**Note** : Les images placeholder dans `public/images/` sont des exemples. Remplacez-les par de vraies images pour un usage en production.
+Pour toute question, vérifiez les logs Symfony dans `var/log/dev.log`.
