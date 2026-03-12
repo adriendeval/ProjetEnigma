@@ -115,6 +115,7 @@ function escHtml(text) {
     return div.innerHTML;
 }
 
-setInterval(refreshTeams, 10000);
+const REFRESH_INTERVAL_MS = 10000;
+setInterval(refreshTeams, REFRESH_INTERVAL_MS);
 </script>
 {% endblock %}

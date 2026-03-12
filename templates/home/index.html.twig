@@ -43,7 +43,7 @@ document.querySelectorAll('.avatar-radio').forEach(function(radio) {
         this.nextElementSibling.style.borderColor = 'var(--pico-color-primary)';
     });
 });
-var firstRadio = document.querySelector('.avatar-radio');
+const firstRadio = document.querySelector('.avatar-radio');
 if (firstRadio) { firstRadio.checked = true; firstRadio.dispatchEvent(new Event('change')); }
 </script>
 {% endblock %}
