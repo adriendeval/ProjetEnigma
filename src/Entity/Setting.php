@@ -3,7 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\SettingRepository;
-use Doctrine\DBAL\Types\Types;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: SettingRepository::class)]
@@ -14,83 +15,60 @@ class Setting
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\OneToOne(inversedBy: 'setting', cascade: ['persist', 'remove'])]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Game $game = null;
+    #[ORM\Column(nullable: true)]
+    private ?int $game = null;
 
-    #[ORM\Column]
-    private bool $isGameStarted = false;
+    /**
+     * @var Collection<int, Game>
+     */
+    #[ORM\ManyToMany(targetEntity: Game::class, mappedBy: 'setting')]
+    private Collection $games;
 
-    #[ORM\Column]
-    private int $gameDuration = 25;
-
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTimeInterface $startedAt = null;
-
-    #[ORM\Column(length: 255)]
-    private ?string $finalCode = null;
+    public function __construct()
+    {
+        $this->games = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getGame(): ?Game
+    public function getGame(): ?int
     {
         return $this->game;
     }
 
-    public function setGame(Game $game): static
+    public function setGame(?int $game): static
     {
         $this->game = $game;
 
         return $this;
     }
 
-    public function isGameStarted(): bool
+    /**
+     * @return Collection<int, Game>
+     */
+    public function getGames(): Collection
     {
-        return $this->isGameStarted;
+        return $this->games;
     }
 
-    public function setGameStarted(bool $isGameStarted): static
+    public function addGame(Game $game): static
     {
-        $this->isGameStarted = $isGameStarted;
+        if (!$this->games->contains($game)) {
+            $this->games->add($game);
+            $game->addSetting($this);
+        }
 
         return $this;
     }
 
-    public function getGameDuration(): int
+    public function removeGame(Game $game): static
     {
-        return $this->gameDuration;
-    }
-
-    public function setGameDuration(int $gameDuration): static
-    {
-        $this->gameDuration = $gameDuration;
-
-        return $this;
-    }
-
-    public function getStartedAt(): ?\DateTimeInterface
-    {
-        return $this->startedAt;
-    }
-
-    public function setStartedAt(?\DateTimeInterface $startedAt): static
-    {
-        $this->startedAt = $startedAt;
-
-        return $this;
-    }
-
-    public function getFinalCode(): ?string
-    {
-        return $this->finalCode;
-    }
-
-    public function setFinalCode(string $finalCode): static
-    {
-        $this->finalCode = $finalCode;
+        if ($this->games->removeElement($game)) {
+            $game->removeSetting($this);
+        }
 
         return $this;
     }

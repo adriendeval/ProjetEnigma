@@ -18,6 +18,9 @@ class Avatar
     #[ORM\Column(length: 255)]
     private ?string $filename = null;
 
+    /**
+     * @var Collection<int, Team>
+     */
     #[ORM\OneToMany(targetEntity: Team::class, mappedBy: 'avatar')]
     private Collection $teams;
 
@@ -43,6 +46,9 @@ class Avatar
         return $this;
     }
 
+    /**
+     * @return Collection<int, Team>
+     */
     public function getTeams(): Collection
     {
         return $this->teams;
@@ -61,6 +67,7 @@ class Avatar
     public function removeTeam(Team $team): static
     {
         if ($this->teams->removeElement($team)) {
+            // set the owning side to null (unless already changed)
             if ($team->getAvatar() === $this) {
                 $team->setAvatar(null);
             }

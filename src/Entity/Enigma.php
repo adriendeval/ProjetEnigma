@@ -17,34 +17,32 @@ class Enigma
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'enigmas')]
-    #[ORM\JoinColumn(nullable: false)]
     private ?Type $type = null;
 
-    #[ORM\ManyToOne(inversedBy: 'enigmas')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Game $game = null;
+    #[ORM\Column(nullable: true)]
+    private ?int $order_number = null;
 
-    #[ORM\Column(name: '`order`')]
-    private ?int $order = null;
-
-    #[ORM\Column]
-    private ?bool $isActive = true;
-
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 150)]
     private ?string $title = null;
 
-    #[ORM\Column(type: Types::TEXT)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $instruction = null;
 
-    #[ORM\Column(type: Types::JSON)]
-    private array $data = [];
+    #[ORM\Column(length: 16)]
+    private ?string $secret_code = null;
 
-    #[ORM\OneToMany(targetEntity: Thumbnail::class, mappedBy: 'enigma', orphanRemoval: true)]
-    private Collection $thumbnails;
+    /**
+     * @var Collection<int, Thumbnail>
+     */
+    #[ORM\ManyToMany(targetEntity: Thumbnail::class, inversedBy: 'enigmas')]
+    private Collection $thumbnail;
+
+    #[ORM\ManyToOne(inversedBy: 'enigma')]
+    private ?Game $game = null;
 
     public function __construct()
     {
-        $this->thumbnails = new ArrayCollection();
+        $this->thumbnail = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -64,38 +62,14 @@ class Enigma
         return $this;
     }
 
-    public function getGame(): ?Game
+    public function getOrderNumber(): ?int
     {
-        return $this->game;
+        return $this->order_number;
     }
 
-    public function setGame(?Game $game): static
+    public function setOrderNumber(?int $order_number): static
     {
-        $this->game = $game;
-
-        return $this;
-    }
-
-    public function getOrder(): ?int
-    {
-        return $this->order;
-    }
-
-    public function setOrder(int $order): static
-    {
-        $this->order = $order;
-
-        return $this;
-    }
-
-    public function isActive(): ?bool
-    {
-        return $this->isActive;
-    }
-
-    public function setIsActive(bool $isActive): static
-    {
-        $this->isActive = $isActive;
+        $this->order_number = $order_number;
 
         return $this;
     }
@@ -117,35 +91,37 @@ class Enigma
         return $this->instruction;
     }
 
-    public function setInstruction(string $instruction): static
+    public function setInstruction(?string $instruction): static
     {
         $this->instruction = $instruction;
 
         return $this;
     }
 
-    public function getData(): array
+    public function getSecretCode(): ?string
     {
-        return $this->data;
+        return $this->secret_code;
     }
 
-    public function setData(array $data): static
+    public function setSecretCode(string $secret_code): static
     {
-        $this->data = $data;
+        $this->secret_code = $secret_code;
 
         return $this;
     }
 
-    public function getThumbnails(): Collection
+    /**
+     * @return Collection<int, Thumbnail>
+     */
+    public function getThumbnail(): Collection
     {
-        return $this->thumbnails;
+        return $this->thumbnail;
     }
 
     public function addThumbnail(Thumbnail $thumbnail): static
     {
-        if (!$this->thumbnails->contains($thumbnail)) {
-            $this->thumbnails->add($thumbnail);
-            $thumbnail->setEnigma($this);
+        if (!$this->thumbnail->contains($thumbnail)) {
+            $this->thumbnail->add($thumbnail);
         }
 
         return $this;
@@ -153,17 +129,20 @@ class Enigma
 
     public function removeThumbnail(Thumbnail $thumbnail): static
     {
-        if ($this->thumbnails->removeElement($thumbnail)) {
-            if ($thumbnail->getEnigma() === $this) {
-                $thumbnail->setEnigma(null);
-            }
-        }
+        $this->thumbnail->removeElement($thumbnail);
 
         return $this;
     }
 
-    public function __toString(): string
+    public function getGame(): ?Game
     {
-        return $this->title;
+        return $this->game;
+    }
+
+    public function setGame(?Game $game): static
+    {
+        $this->game = $game;
+
+        return $this;
     }
 }

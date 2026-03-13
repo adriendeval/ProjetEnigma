@@ -14,59 +14,27 @@ class Team
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(inversedBy: 'teams')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Game $game = null;
-
-    #[ORM\ManyToOne(inversedBy: 'teams')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Avatar $avatar = null;
-
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 50)]
     private ?string $name = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $position = null;
 
-    #[ORM\Column]
-    private int $currentEnigma = 1;
+    #[ORM\Column(nullable: true)]
+    private ?int $current_enigma = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $note = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTimeInterface $startedAt = null;
+    #[ORM\ManyToOne(inversedBy: 'teams')]
+    private ?Avatar $avatar = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTimeInterface $finishedAt = null;
+    #[ORM\ManyToOne(inversedBy: 'team')]
+    private ?Game $game = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getGame(): ?Game
-    {
-        return $this->game;
-    }
-
-    public function setGame(?Game $game): static
-    {
-        $this->game = $game;
-
-        return $this;
-    }
-
-    public function getAvatar(): ?Avatar
-    {
-        return $this->avatar;
-    }
-
-    public function setAvatar(?Avatar $avatar): static
-    {
-        $this->avatar = $avatar;
-
-        return $this;
     }
 
     public function getName(): ?string
@@ -93,14 +61,14 @@ class Team
         return $this;
     }
 
-    public function getCurrentEnigma(): int
+    public function getCurrentEnigma(): ?int
     {
-        return $this->currentEnigma;
+        return $this->current_enigma;
     }
 
-    public function setCurrentEnigma(int $currentEnigma): static
+    public function setCurrentEnigma(?int $current_enigma): static
     {
-        $this->currentEnigma = $currentEnigma;
+        $this->current_enigma = $current_enigma;
 
         return $this;
     }
@@ -117,26 +85,26 @@ class Team
         return $this;
     }
 
-    public function getStartedAt(): ?\DateTimeInterface
+    public function getAvatar(): ?Avatar
     {
-        return $this->startedAt;
+        return $this->avatar;
     }
 
-    public function setStartedAt(?\DateTimeInterface $startedAt): static
+    public function setAvatar(?Avatar $avatar): static
     {
-        $this->startedAt = $startedAt;
+        $this->avatar = $avatar;
 
         return $this;
     }
 
-    public function getFinishedAt(): ?\DateTimeInterface
+    public function getGame(): ?Game
     {
-        return $this->finishedAt;
+        return $this->game;
     }
 
-    public function setFinishedAt(?\DateTimeInterface $finishedAt): static
+    public function setGame(?Game $game): static
     {
-        $this->finishedAt = $finishedAt;
+        $this->game = $game;
 
         return $this;
     }

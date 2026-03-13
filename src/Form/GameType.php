@@ -3,9 +3,10 @@
 namespace App\Form;
 
 use App\Entity\Game;
+use App\Entity\Setting;
+use App\Entity\User;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -14,15 +15,26 @@ class GameType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('title', TextType::class, [
-                'label' => 'Titre du thème'
+            ->add('title', null, [
+                'label' => 'Titre',
             ])
-            ->add('welcomeMsg', TextareaType::class, [
+            ->add('welcome_message', null, [
                 'label' => 'Message de bienvenue',
-                'attr' => ['rows' => 5]
             ])
-            ->add('welcomeImg', TextType::class, [
-                'label' => 'Image de bienvenue (chemin)'
+            ->add('welcome_image', null, [
+                'label' => 'Image de bienvenue',
+            ])
+            ->add('setting', EntityType::class, [
+                'class' => Setting::class,
+                'choice_label' => 'id',
+                'multiple' => true,
+                'label' => 'Paramètres',
+            ])
+            ->add('user', EntityType::class, [
+                'class' => User::class,
+                'choice_label' => 'id',
+                'multiple' => true,
+                'label' => 'Utilisateurs',
             ])
         ;
     }

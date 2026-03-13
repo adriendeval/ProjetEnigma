@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Avatars - Liste{% endblock %}
+
+{% block body %}
+    <h1>Liste des avatars</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom du fichier</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for avatar in avatars %}
+            <tr>
+                <td>{{ avatar.id }}</td>
+                <td>{{ avatar.filename }}</td>
+                <td>
+                    <a href="{{ path('app_avatar_show', {'id': avatar.id}) }}">détails</a>
+                    <a href="{{ path('app_avatar_edit', {'id': avatar.id}) }}">modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">aucun avatar trouvé</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_avatar_new') }}">Nouvel avatar</a>
+{% endblock %}

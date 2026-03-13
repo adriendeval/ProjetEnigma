@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Avatar - Nouveau{% endblock %}
+
+{% block body %}
+    <h1>Ajouter un avatar</h1>
+
+    {{ include('avatar/_form.html.twig') }}
+
+    <a href="{{ path('app_avatar_index') }}">retour</a>
+{% endblock %}

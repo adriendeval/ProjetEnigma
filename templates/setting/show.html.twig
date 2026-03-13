@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Setting{% endblock %}
+
+{% block body %}
+    <h1>Setting</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ setting.id }}</td>
+            </tr>
+            <tr>
+                <th>Game</th>
+                <td>{{ setting.game }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_setting_index') }}">back to list</a>
+
+    <a href="{{ path('app_setting_edit', {'id': setting.id}) }}">edit</a>
+
+    {{ include('setting/_delete_form.html.twig') }}
+{% endblock %}

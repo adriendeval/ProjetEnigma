@@ -16,28 +16,45 @@ class Game
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 100)]
     private ?string $title = null;
 
-    #[ORM\Column(type: Types::TEXT)]
-    private ?string $welcomeMsg = null;
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $welcome_message = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $welcomeImg = null;
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $welcome_image = null;
 
-    #[ORM\OneToOne(mappedBy: 'game', cascade: ['persist', 'remove'])]
-    private ?Setting $setting = null;
+    /**
+     * @var Collection<int, Setting>
+     */
+    #[ORM\ManyToMany(targetEntity: Setting::class, inversedBy: 'games')]
+    private Collection $setting;
 
-    #[ORM\OneToMany(targetEntity: Enigma::class, mappedBy: 'game', orphanRemoval: true)]
-    private Collection $enigmas;
+    /**
+     * @var Collection<int, Team>
+     */
+    #[ORM\OneToMany(targetEntity: Team::class, mappedBy: 'game')]
+    private Collection $team;
 
-    #[ORM\OneToMany(targetEntity: Team::class, mappedBy: 'game', orphanRemoval: true)]
-    private Collection $teams;
+    /**
+     * @var Collection<int, Enigma>
+     */
+    #[ORM\OneToMany(targetEntity: Enigma::class, mappedBy: 'game')]
+    private Collection $enigma;
+
+    /**
+     * @var Collection<int, User>
+     */
+    #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'games')]
+    private Collection $user;
 
     public function __construct()
     {
-        $this->enigmas = new ArrayCollection();
-        $this->teams = new ArrayCollection();
+        $this->setting = new ArrayCollection();
+        $this->team = new ArrayCollection();
+        $this->enigma = new ArrayCollection();
+        $this->user = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -57,81 +74,66 @@ class Game
         return $this;
     }
 
-    public function getWelcomeMsg(): ?string
+    public function getWelcomeMessage(): ?string
     {
-        return $this->welcomeMsg;
+        return $this->welcome_message;
     }
 
-    public function setWelcomeMsg(string $welcomeMsg): static
+    public function setWelcomeMessage(?string $welcome_message): static
     {
-        $this->welcomeMsg = $welcomeMsg;
+        $this->welcome_message = $welcome_message;
 
         return $this;
     }
 
-    public function getWelcomeImg(): ?string
+    public function getWelcomeImage(): ?string
     {
-        return $this->welcomeImg;
+        return $this->welcome_image;
     }
 
-    public function setWelcomeImg(string $welcomeImg): static
+    public function setWelcomeImage(?string $welcome_image): static
     {
-        $this->welcomeImg = $welcomeImg;
+        $this->welcome_image = $welcome_image;
 
         return $this;
     }
 
-    public function getSetting(): ?Setting
+    /**
+     * @return Collection<int, Setting>
+     */
+    public function getSetting(): Collection
     {
         return $this->setting;
     }
 
-    public function setSetting(Setting $setting): static
+    public function addSetting(Setting $setting): static
     {
-        if ($setting->getGame() !== $this) {
-            $setting->setGame($this);
-        }
-
-        $this->setting = $setting;
-
-        return $this;
-    }
-
-    public function getEnigmas(): Collection
-    {
-        return $this->enigmas;
-    }
-
-    public function addEnigma(Enigma $enigma): static
-    {
-        if (!$this->enigmas->contains($enigma)) {
-            $this->enigmas->add($enigma);
-            $enigma->setGame($this);
+        if (!$this->setting->contains($setting)) {
+            $this->setting->add($setting);
         }
 
         return $this;
     }
 
-    public function removeEnigma(Enigma $enigma): static
+    public function removeSetting(Setting $setting): static
     {
-        if ($this->enigmas->removeElement($enigma)) {
-            if ($enigma->getGame() === $this) {
-                $enigma->setGame(null);
-            }
-        }
+        $this->setting->removeElement($setting);
 
         return $this;
     }
 
-    public function getTeams(): Collection
+    /**
+     * @return Collection<int, Team>
+     */
+    public function getTeam(): Collection
     {
-        return $this->teams;
+        return $this->team;
     }
 
     public function addTeam(Team $team): static
     {
-        if (!$this->teams->contains($team)) {
-            $this->teams->add($team);
+        if (!$this->team->contains($team)) {
+            $this->team->add($team);
             $team->setGame($this);
         }
 
@@ -140,11 +142,66 @@ class Game
 
     public function removeTeam(Team $team): static
     {
-        if ($this->teams->removeElement($team)) {
+        if ($this->team->removeElement($team)) {
+            // set the owning side to null (unless already changed)
             if ($team->getGame() === $this) {
                 $team->setGame(null);
             }
         }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Enigma>
+     */
+    public function getEnigma(): Collection
+    {
+        return $this->enigma;
+    }
+
+    public function addEnigma(Enigma $enigma): static
+    {
+        if (!$this->enigma->contains($enigma)) {
+            $this->enigma->add($enigma);
+            $enigma->setGame($this);
+        }
+
+        return $this;
+    }
+
+    public function removeEnigma(Enigma $enigma): static
+    {
+        if ($this->enigma->removeElement($enigma)) {
+            // set the owning side to null (unless already changed)
+            if ($enigma->getGame() === $this) {
+                $enigma->setGame(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, User>
+     */
+    public function getUser(): Collection
+    {
+        return $this->user;
+    }
+
+    public function addUser(User $user): static
+    {
+        if (!$this->user->contains($user)) {
+            $this->user->add($user);
+        }
+
+        return $this;
+    }
+
+    public function removeUser(User $user): static
+    {
+        $this->user->removeElement($user);
 
         return $this;
     }

@@ -18,7 +18,10 @@ class Type
     #[ORM\Column(length: 255)]
     private ?string $label = null;
 
-    #[ORM\OneToMany(targetEntity: Enigma::class, mappedBy: 'type', orphanRemoval: true)]
+    /**
+     * @var Collection<int, Enigma>
+     */
+    #[ORM\OneToMany(targetEntity: Enigma::class, mappedBy: 'type')]
     private Collection $enigmas;
 
     public function __construct()
@@ -43,6 +46,9 @@ class Type
         return $this;
     }
 
+    /**
+     * @return Collection<int, Enigma>
+     */
     public function getEnigmas(): Collection
     {
         return $this->enigmas;
@@ -61,6 +67,7 @@ class Type
     public function removeEnigma(Enigma $enigma): static
     {
         if ($this->enigmas->removeElement($enigma)) {
+            // set the owning side to null (unless already changed)
             if ($enigma->getType() === $this) {
                 $enigma->setType(null);
             }
