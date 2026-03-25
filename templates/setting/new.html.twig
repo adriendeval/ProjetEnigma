@@ -1,11 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Setting{% endblock %}
+{% block title %}Nouveau paramètre{% endblock %}
 
 {% block body %}
-    <h1>Create new Setting</h1>
+    <h1>Nouveau paramètre</h1>
 
     {{ include('setting/_form.html.twig') }}
 
-    <a href="{{ path('app_setting_index') }}">back to list</a>
+    <div class="d-flex gap-2 mt-3">
+        <a href="{{ path('app_setting_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+    </div>
 {% endblock %}

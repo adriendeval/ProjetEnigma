@@ -1,13 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Game{% endblock %}
+{% block title %}Modifier le thème « {{ game.name }} »{% endblock %}
 
 {% block body %}
-    <h1>Edit Game</h1>
+    <h1>Modifier le thème « {{ game.name }} »</h1>
 
-    {{ include('game/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('game/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
 
-    <a href="{{ path('app_game_index') }}">back to list</a>
+    <div class="d-flex gap-2 mt-3">
+        <a href="{{ path('app_game_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
 
-    {{ include('game/_delete_form.html.twig') }}
+        {{ include('game/_delete_form.html.twig') }}
+    </div>
 {% endblock %}

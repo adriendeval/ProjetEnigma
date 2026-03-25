@@ -1,11 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Type{% endblock %}
+{% block title %}Nouveau type d'énigme{% endblock %}
 
 {% block body %}
-    <h1>Create new Type</h1>
+    <h1>Nouveau type d'énigme</h1>
 
     {{ include('type/_form.html.twig') }}
 
-    <a href="{{ path('app_type_index') }}">back to list</a>
+    <div class="d-flex gap-2 mt-3">
+        <a href="{{ path('app_type_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+    </div>
 {% endblock %}

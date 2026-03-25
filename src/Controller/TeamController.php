@@ -14,6 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/team')]
 final class TeamController extends AbstractController
 {
+    // Afficher la liste des équipes
     #[Route(name: 'app_team_index', methods: ['GET'])]
     public function index(TeamRepository $teamRepository): Response
     {
@@ -22,6 +23,7 @@ final class TeamController extends AbstractController
         ]);
     }
 
+    // Créer une nouvelle équipe
     #[Route('/new', name: 'app_team_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -42,6 +44,7 @@ final class TeamController extends AbstractController
         ]);
     }
 
+    // Afficher les détails d'une équipe
     #[Route('/{id}', name: 'app_team_show', methods: ['GET'])]
     public function show(Team $team): Response
     {
@@ -50,6 +53,7 @@ final class TeamController extends AbstractController
         ]);
     }
 
+    // Modifier une équipe existante
     #[Route('/{id}/edit', name: 'app_team_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Team $team, EntityManagerInterface $entityManager): Response
     {
@@ -68,6 +72,7 @@ final class TeamController extends AbstractController
         ]);
     }
 
+    // Supprimer une équipe
     #[Route('/{id}', name: 'app_team_delete', methods: ['POST'])]
     public function delete(Request $request, Team $team, EntityManagerInterface $entityManager): Response
     {

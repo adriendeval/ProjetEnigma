@@ -8,6 +8,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class IndexController extends AbstractController
 {
+    // Afficher la page d'accueil
     #[Route('/', name: 'app_index')]
     public function index(): Response
     {

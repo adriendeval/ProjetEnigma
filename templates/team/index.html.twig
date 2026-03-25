@@ -3,39 +3,77 @@
 {% block title %}Team index{% endblock %}
 
 {% block body %}
-    <h1>Team index</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Position</th>
-                <th>Current_enigma</th>
-                <th>Note</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for team in teams %}
-            <tr>
-                <td>{{ team.id }}</td>
-                <td>{{ team.name }}</td>
-                <td>{{ team.position }}</td>
-                <td>{{ team.currentEnigma }}</td>
-                <td>{{ team.note }}</td>
-                <td>
-                    <a href="{{ path('app_team_show', {'id': team.id}) }}">show</a>
-                    <a href="{{ path('app_team_edit', {'id': team.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="6">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+	<ul class="nav nav-underline">
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_avatar_index') }}">Avatars</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_enigma_index') }}">Énigmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_game_index') }}">Thèmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_setting_index') }}">Paramètres</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link active" aria-current="page" href="{{ path('app_team_index') }}">Équipes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_thumbnail_index') }}">Images de thèmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_type_index') }}">Types d'énigmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_user_index') }}">Utilisateurs</a>
+		</li>
+	</ul>
+	<br>
 
-    <a href="{{ path('app_team_new') }}">Create new</a>
+	<h1>Liste des équipes</h1>
+
+    <div class="mb-3">
+		<a href="{{ path('app_team_new') }}" class="btn btn-sm btn-primary">
+			<i class="bi bi-plus-circle"></i>
+			Nouvelle équipe</a>
+	</div>
+
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>Name</th>
+				<th>Position</th>
+				<th>Current_enigma</th>
+				<th>Note</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for team in teams %}
+				<tr>
+					<td>{{ team.name }}</td>
+					<td>{{ team.position }}</td>
+					<td>{{ team.currentEnigma }}</td>
+					<td>{{ team.note }}</td>
+					<td>
+						<div class="d-flex gap-2">
+							<a href="{{ path('app_team_show', {'id': team.id}) }}" class="link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+								<i class="bi bi-eye"></i>
+								voir</a>
+							<a href="{{ path('app_team_edit', {'id': team.id}) }}" class="link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+								<i class="bi bi-pencil"></i>
+								Modifier</a>
+						</div>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="6">no records found</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
 {% endblock %}

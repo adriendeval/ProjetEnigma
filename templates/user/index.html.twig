@@ -3,37 +3,90 @@
 {% block title %}Liste des utilisateurs{% endblock %}
 
 {% block body %}
-    <h1>Liste des utilisateurs</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Adresse mail</th>
-                <th>Rôles</th>
-                {# <th>Mot de passe</th> #}
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for user in users %}
-            <tr>
-                <td>{{ user.id }}</td>
-                <td>{{ user.email }}</td>
-                <td>{{ user.roles ? user.roles|json_encode : '' }}</td>
-                {# <td>{{ user.password }}</td> #}
-                <td>
-                    <a href="{{ path('app_user_show', {'id': user.id}) }}">détails</a>
-                    <a href="{{ path('app_user_edit', {'id': user.id}) }}">modifier</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="5">aucun utilisateur trouvé</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+	<ul
+		class="nav nav-underline">
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_avatar_index') }}">Avatars</a>
+		</li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_enigma_index') }}">Énigmes</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_game_index') }}">Thèmes</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_setting_index') }}">Paramètres</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_team_index') }}">Équipes</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_thumbnail_index') }}">Images de thèmes</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_type_index') }}">Types d'énigmes</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ path('app_user_index') }}">Utilisateurs</a>
+        </li>
+	</ul>
+	<br>
 
-    <button type="button" onclick="window.location.href='{{ path('app_user_new') }}'">Nouvel utilisateur</button>
+	<h1>Liste des utilisateurs</h1>
+
+	<div class="mb-3">
+		<a href="{{ path('app_user_new') }}" class="btn btn-sm btn-primary">
+			<i class="bi bi-plus-circle"></i>
+			Nouvel utilisateur</a>
+	</div>
+
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Adresse mail</th>
+				<th>Rôles</th>
+				{% if app.user and 'ROLE_ADMIN' in app.user.roles %}
+					<th>Actions</th>
+				{% endif %}
+			</tr>
+		</thead>
+		<tbody>
+			{% for user in users %}
+				<tr>
+					<td>{{ user.email }}</td>
+					<td>
+						{% for role in user.roles %}
+							<span class="badge bg-secondary">
+								{% if role == 'ROLE_USER' %}
+									Utilisateur
+								{% elseif role == 'ROLE_ADMIN' %}
+									Administrateur
+								{% else %}
+									{{ role }}
+								{% endif %}
+							</span>
+						{% endfor %}
+					</td>
+					{% if app.user and 'ROLE_ADMIN' in app.user.roles %}
+						<td>
+							<div class="d-flex gap-2">
+									<a href="{{ path('app_user_show', {'id': user.id}) }}" class="link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+									<i class="bi bi-eye"></i>
+									Voir</a>
+									<a href="{{ path('app_user_edit', {'id': user.id}) }}" class="link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" title="modifier l'utilisateur">
+									<i class="bi bi-pencil"></i>
+									Modifier</a>
+							</div>
+						</td>
+					{% endif %}
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="3">Aucun utilisateur trouvé</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
 {% endblock %}

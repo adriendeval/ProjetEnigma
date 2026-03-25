@@ -14,6 +14,9 @@ class AvatarType extends AbstractType
         $builder
             ->add('filename', null, [
                 'label' => 'Nom du fichier',
+                'attr' => [
+                    'placeholder' => 'Entrez le nom du fichier de l\'avatar',
+                ],
             ])
         ;
     }

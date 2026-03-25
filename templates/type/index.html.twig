@@ -1,35 +1,77 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Type index{% endblock %}
+{% block title %}Liste des types{% endblock %}
 
 {% block body %}
-    <h1>Type index</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Label</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for type in types %}
-            <tr>
-                <td>{{ type.id }}</td>
-                <td>{{ type.label }}</td>
-                <td>
-                    <a href="{{ path('app_type_show', {'id': type.id}) }}">show</a>
-                    <a href="{{ path('app_type_edit', {'id': type.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="3">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+	<ul class="nav nav-underline">
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_avatar_index') }}">Avatars</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_enigma_index') }}">Énigmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_game_index') }}">Thèmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_setting_index') }}">Paramètres</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_team_index') }}">Équipes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_thumbnail_index') }}">Images de thèmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link active" aria-current="page" href="{{ path('app_type_index') }}">Types d'énigmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_user_index') }}">Utilisateurs</a>
+		</li>
+	</ul>
+	<br>
 
-    <a href="{{ path('app_type_new') }}">Create new</a>
+	<h1>Liste des types</h1>
+
+	<div class="mb-3">
+		<a href="{{ path('app_type_new') }}" class="btn btn-sm btn-primary">
+			<i class="bi bi-plus-circle"></i>
+			Nouveau type</a>
+	</div>
+
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>Libellé</th>
+				{% if app.user and 'ROLE_ADMIN' in app.user.roles %}
+					<th>Actions</th>
+				{% endif %}
+			</tr>
+		</thead>
+		<tbody>
+			{% for type in types %}
+				<tr>
+					<td>{{ type.label }}</td>
+					{% if app.user and 'ROLE_ADMIN' in app.user.roles %}
+						<td>
+							<div class="d-flex gap-2">
+									<a href="{{ path('app_type_show', {'id': type.id}) }}" class="link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+									<i class="bi bi-eye"></i>
+									Voir</a>
+									<a href="{{ path('app_type_edit', {'id': type.id}) }}" class="link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+									<i class="bi bi-pencil"></i>
+									Modifier</a>
+							</div>
+						{% endif %}
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="3">Aucun type trouvé.</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+    
 {% endblock %}

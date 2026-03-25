@@ -1,37 +1,75 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Thumbnail index{% endblock %}
+{% block title %}Liste des images de thèmes{% endblock %}
 
 {% block body %}
-    <h1>Thumbnail index</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Image</th>
-                <th>Information</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for thumbnail in thumbnails %}
-            <tr>
-                <td>{{ thumbnail.id }}</td>
-                <td>{{ thumbnail.image }}</td>
-                <td>{{ thumbnail.information }}</td>
-                <td>
-                    <a href="{{ path('app_thumbnail_show', {'id': thumbnail.id}) }}">show</a>
-                    <a href="{{ path('app_thumbnail_edit', {'id': thumbnail.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="4">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+	<ul class="nav nav-underline">
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_avatar_index') }}">Avatars</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_enigma_index') }}">Énigmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_game_index') }}">Thèmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_setting_index') }}">Paramètres</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_team_index') }}">Équipes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link active" aria-current="page" href="{{ path('app_thumbnail_index') }}">Images de thèmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_type_index') }}">Types d'énigmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_user_index') }}">Utilisateurs</a>
+		</li>
+	</ul>
+	<br>
 
-    <a href="{{ path('app_thumbnail_new') }}">Create new</a>
+	<h1>Liste des images de thèmes</h1>
+
+	<div class="mb-3">
+		<a href="{{ path('app_thumbnail_new') }}" class="btn btn-sm btn-primary">
+			<i class="bi bi-plus-circle"></i>
+			Nouvelle image de thème</a>
+	</div>
+
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>Image</th>
+				<th>Information</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for thumbnail in thumbnails %}
+				<tr>
+					<td>{{ thumbnail.image }}</td>
+					<td>{{ thumbnail.information }}</td>
+					<td>
+						<div class="d-flex gap-2">
+							<a href="{{ path('app_thumbnail_show', {'id': thumbnail.id}) }}" class="link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+								<i class="bi bi-eye"></i>
+								Voir</a>
+							<a href="{{ path('app_thumbnail_edit', {'id': thumbnail.id}) }}" class="link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+								<i class="bi bi-pencil"></i>
+								Modifier</a>
+						</div>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="4">Aucune image de thème trouvée.</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+    
 {% endblock %}

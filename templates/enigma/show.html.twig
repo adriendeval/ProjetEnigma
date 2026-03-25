@@ -1,22 +1,18 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Enigma{% endblock %}
+{% block title %}{{ enigma.title }}{% endblock %}
 
 {% block body %}
-    <h1>Enigma</h1>
+    <h1>{{ enigma.title }}</h1>
 
     <table class="table">
         <tbody>
             <tr>
-                <th>Id</th>
-                <td>{{ enigma.id }}</td>
-            </tr>
-            <tr>
-                <th>Order_number</th>
+                <th>Numéro</th>
                 <td>{{ enigma.orderNumber }}</td>
             </tr>
             <tr>
-                <th>Title</th>
+                <th>Titre</th>
                 <td>{{ enigma.title }}</td>
             </tr>
             <tr>
@@ -24,15 +20,17 @@
                 <td>{{ enigma.instruction }}</td>
             </tr>
             <tr>
-                <th>Secret_code</th>
+                <th>Code secret</th>
                 <td>{{ enigma.secretCode }}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_enigma_index') }}">back to list</a>
+    <div class="d-flex gap-2">
+        <a href="{{ path('app_enigma_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
 
-    <a href="{{ path('app_enigma_edit', {'id': enigma.id}) }}">edit</a>
+        <a href="{{ path('app_enigma_edit', {'id': enigma.id}) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i> Modifier</a>
 
-    {{ include('enigma/_delete_form.html.twig') }}
+        {{ include('enigma/_delete_form.html.twig') }}
+    </div>
 {% endblock %}

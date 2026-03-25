@@ -1,41 +1,80 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Enigma index{% endblock %}
+{% block title %}Liste des énigmes{% endblock %}
 
 {% block body %}
-    <h1>Enigma index</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Order_number</th>
-                <th>Title</th>
-                <th>Instruction</th>
-                <th>Secret_code</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for enigma in enigmas %}
-            <tr>
-                <td>{{ enigma.id }}</td>
-                <td>{{ enigma.orderNumber }}</td>
-                <td>{{ enigma.title }}</td>
-                <td>{{ enigma.instruction }}</td>
-                <td>{{ enigma.secretCode }}</td>
-                <td>
-                    <a href="{{ path('app_enigma_show', {'id': enigma.id}) }}">show</a>
-                    <a href="{{ path('app_enigma_edit', {'id': enigma.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="6">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+	<ul class="nav nav-underline">
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_avatar_index') }}">Avatars</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link active" aria-current="page" href="{{ path('app_enigma_index') }}">Énigmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_game_index') }}">Thèmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_setting_index') }}">Paramètres</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_team_index') }}">Équipes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_thumbnail_index') }}">Images de thèmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_type_index') }}">Types d'énigmes</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ path('app_user_index') }}">Utilisateurs</a>
+		</li>
+	</ul>
+	<br>
 
-    <a href="{{ path('app_enigma_new') }}">Create new</a>
+	<h1>Liste des énigmes</h1>
+
+    <div class="mb-3">
+		<a href="{{ path('app_enigma_new') }}" class="btn btn-sm btn-primary">
+			<i class="bi bi-plus-circle"></i>
+			Nouvelle énigme</a>
+	</div>
+
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>Numéro</th>
+				<th>Titre</th>
+				<th>Instruction</th>
+				<th>Code secret</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for enigma in enigmas %}
+				<tr>
+					<td>{{ enigma.id }}</td>
+					<td>{{ enigma.orderNumber }}</td>
+					<td>{{ enigma.title }}</td>
+					<td>{{ enigma.instruction }}</td>
+					<td>{{ enigma.secretCode }}</td>
+					<td>
+						<div class="d-flex gap-2">
+							<a href="{{ path('app_enigma_show', {'id': enigma.id}) }}" class="link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+								<i class="bi bi-eye"></i>
+								voir</a>
+							<a href="{{ path('app_enigma_edit', {'id': enigma.id}) }}" class="link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+								<i class="bi bi-pencil"></i>
+								Modifier</a>
+						</div>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="6">Aucune énigme trouvée</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
 {% endblock %}

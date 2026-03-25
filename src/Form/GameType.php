@@ -29,12 +29,14 @@ class GameType extends AbstractType
                 'choice_label' => 'id',
                 'multiple' => true,
                 'label' => 'Paramètres',
+                'required' => false,
             ])
             ->add('user', EntityType::class, [
                 'class' => User::class,
-                'choice_label' => 'id',
+                'choice_label' => 'email',
                 'multiple' => true,
                 'label' => 'Utilisateurs',
+                'required' => false,
             ])
         ;
     }

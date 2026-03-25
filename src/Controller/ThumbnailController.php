@@ -14,6 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/thumbnail')]
 final class ThumbnailController extends AbstractController
 {
+    // Afficher la liste des miniatures
     #[Route(name: 'app_thumbnail_index', methods: ['GET'])]
     public function index(ThumbnailRepository $thumbnailRepository): Response
     {
@@ -22,6 +23,7 @@ final class ThumbnailController extends AbstractController
         ]);
     }
 
+    // Créer une nouvelle miniature
     #[Route('/new', name: 'app_thumbnail_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -42,6 +44,7 @@ final class ThumbnailController extends AbstractController
         ]);
     }
 
+    // Afficher les détails d'une miniature
     #[Route('/{id}', name: 'app_thumbnail_show', methods: ['GET'])]
     public function show(Thumbnail $thumbnail): Response
     {
@@ -50,6 +53,7 @@ final class ThumbnailController extends AbstractController
         ]);
     }
 
+    // Modifier une miniature existante
     #[Route('/{id}/edit', name: 'app_thumbnail_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Thumbnail $thumbnail, EntityManagerInterface $entityManager): Response
     {
@@ -68,6 +72,7 @@ final class ThumbnailController extends AbstractController
         ]);
     }
 
+    // Supprimer une miniature
     #[Route('/{id}', name: 'app_thumbnail_delete', methods: ['POST'])]
     public function delete(Request $request, Thumbnail $thumbnail, EntityManagerInterface $entityManager): Response
     {

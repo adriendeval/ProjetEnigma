@@ -14,6 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/game')]
 final class GameController extends AbstractController
 {
+    // Afficher la liste des thèmes
     #[Route(name: 'app_game_index', methods: ['GET'])]
     public function index(GameRepository $gameRepository): Response
     {
@@ -22,6 +23,7 @@ final class GameController extends AbstractController
         ]);
     }
 
+    // Créer un nouveau thème
     #[Route('/new', name: 'app_game_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -42,6 +44,7 @@ final class GameController extends AbstractController
         ]);
     }
 
+    // Afficher les détails d'un thème
     #[Route('/{id}', name: 'app_game_show', methods: ['GET'])]
     public function show(Game $game): Response
     {
@@ -50,6 +53,7 @@ final class GameController extends AbstractController
         ]);
     }
 
+    // Modifier un thème existant
     #[Route('/{id}/edit', name: 'app_game_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Game $game, EntityManagerInterface $entityManager): Response
     {
@@ -68,6 +72,7 @@ final class GameController extends AbstractController
         ]);
     }
 
+    // Supprimer un thème
     #[Route('/{id}', name: 'app_game_delete', methods: ['POST'])]
     public function delete(Request $request, Game $game, EntityManagerInterface $entityManager): Response
     {

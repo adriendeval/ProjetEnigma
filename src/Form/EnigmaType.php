@@ -16,32 +16,34 @@ class EnigmaType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('order_number', null, [
-                'label' => 'Numéro d\'ordre',
-            ])
+            // ->add('order_number', null, [
+            //     'label' => 'Ordre',
+            // ])
             ->add('title', null, [
                 'label' => 'Titre',
             ])
             ->add('instruction', null, [
-                'label' => 'Instruction',
+                'label' => 'Instructions',
             ])
             ->add('secret_code', null, [
                 'label' => 'Code secret',
             ])
             ->add('type', EntityType::class, [
                 'class' => Type::class,
-                'choice_label' => 'id',
+                'choice_label' => 'label',
                 'label' => 'Type',
             ])
             ->add('thumbnail', EntityType::class, [
                 'class' => Thumbnail::class,
                 'choice_label' => 'id',
                 'multiple' => true,
-                'label' => 'Miniatures',
+                'label' => 'Image principale',
+                'help' => 'Image affichée sur la page d\'accueil de l\'énigme.',
+                'required' => false,
             ])
             ->add('game', EntityType::class, [
                 'class' => Game::class,
-                'choice_label' => 'id',
+                'choice_label' => 'title',
                 'label' => 'Thème',
             ])
         ;

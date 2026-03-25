@@ -8,19 +8,17 @@
     <table class="table">
         <tbody>
             <tr>
-                <th>ID</th>
-                <td>{{ avatar.id }}</td>
-            </tr>
-            <tr>
                 <th>Nom du fichier</th>
                 <td>{{ avatar.filename }}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_avatar_index') }}">retour</a>
+    <div class="d-flex gap-2">
+        <a href="{{ path('app_avatar_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
 
-    <a href="{{ path('app_avatar_edit', {'id': avatar.id}) }}">modifier</a>
+        <a href="{{ path('app_avatar_edit', {'id': avatar.id}) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i> Modifier</a>
 
-    {{ include('avatar/_delete_form.html.twig') }}
+        {{ include('avatar/_delete_form.html.twig') }}
+    </div>
 {% endblock %}

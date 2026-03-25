@@ -14,6 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/avatar')]
 final class AvatarController extends AbstractController
 {
+    // Afficher la liste des avatars
     #[Route(name: 'app_avatar_index', methods: ['GET'])]
     public function index(AvatarRepository $avatarRepository): Response
     {
@@ -22,6 +23,7 @@ final class AvatarController extends AbstractController
         ]);
     }
 
+    // Créer un nouvel avatar
     #[Route('/new', name: 'app_avatar_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -42,6 +44,7 @@ final class AvatarController extends AbstractController
         ]);
     }
 
+    // Afficher les détails d'un avatar
     #[Route('/{id}', name: 'app_avatar_show', methods: ['GET'])]
     public function show(Avatar $avatar): Response
     {
@@ -50,6 +53,7 @@ final class AvatarController extends AbstractController
         ]);
     }
 
+    // Modifier un avatar existant
     #[Route('/{id}/edit', name: 'app_avatar_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Avatar $avatar, EntityManagerInterface $entityManager): Response
     {
@@ -68,6 +72,7 @@ final class AvatarController extends AbstractController
         ]);
     }
 
+    // Supprimer un avatar
     #[Route('/{id}', name: 'app_avatar_delete', methods: ['POST'])]
     public function delete(Request $request, Avatar $avatar, EntityManagerInterface $entityManager): Response
     {
