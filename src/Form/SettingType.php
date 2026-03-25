@@ -15,15 +15,16 @@ class SettingType extends AbstractType
     {
         $builder
             ->add('game', EntityType::class, [
+                'label' => 'Thème',
                 'class' => Game::class,
-                'choice_label' => 'id',
+                'choice_label' => 'title',
                 'multiple' => true,
             ], [
                 'label' => 'Jeux associés',
             ])
             ->add('games', EntityType::class, [
                 'class' => Game::class,
-                'choice_label' => 'id',
+                'choice_label' => 'title',
                 'multiple' => true,
             ], [
                 'label' => 'Autres jeux',

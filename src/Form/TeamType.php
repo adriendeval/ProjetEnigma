@@ -18,24 +18,28 @@ class TeamType extends AbstractType
             ->add('name', null, [
                 'label' => 'Nom de l\'équipe',
             ])
-            ->add('position', null, [
-                'label' => 'Position',
-            ])
-            ->add('current_enigma', null, [
-                'label' => 'Énigme actuelle',
-            ])
-            ->add('note', null, [
-                'label' => 'Note',
-            ])
+            // ->add('position', null, [
+            //     'label' => 'Position',
+            // ])
+            // ->add('current_enigma', null, [
+            //     'label' => 'Énigme actuelle',
+            // ])
+            // ->add('note', null, [
+            //     'label' => 'Note',
+            // ])
             ->add('avatar', EntityType::class, [
                 'class' => Avatar::class,
-                'choice_label' => 'id',
+                'choice_label' => 'filename',
                 'label' => 'Avatar',
+                'attr' => [
+                    'placeholder' => 'Sélectionnez un avatar',
+                ],
             ])
             ->add('game', EntityType::class, [
                 'class' => Game::class,
-                'choice_label' => 'id',
-                'label' => 'Jeu',
+                'choice_label' => 'title',
+                'label' => 'Thème',
+                'help' => 'Sélectionnez le thème que vous souhaitez',
             ])
         ;
     }

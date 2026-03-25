@@ -14,6 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/setting')]
 final class SettingController extends AbstractController
 {
+    // Afficher la liste des paramètres
     #[Route(name: 'app_setting_index', methods: ['GET'])]
     public function index(SettingRepository $settingRepository): Response
     {
@@ -22,6 +23,7 @@ final class SettingController extends AbstractController
         ]);
     }
 
+    // Créer un nouveau paramètre
     #[Route('/new', name: 'app_setting_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -42,6 +44,7 @@ final class SettingController extends AbstractController
         ]);
     }
 
+    // Afficher les détails d'un paramètre
     #[Route('/{id}', name: 'app_setting_show', methods: ['GET'])]
     public function show(Setting $setting): Response
     {
@@ -50,6 +53,7 @@ final class SettingController extends AbstractController
         ]);
     }
 
+    // Modifier un paramètre existant
     #[Route('/{id}/edit', name: 'app_setting_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Setting $setting, EntityManagerInterface $entityManager): Response
     {
@@ -68,6 +72,7 @@ final class SettingController extends AbstractController
         ]);
     }
 
+    // Supprimer un paramètre
     #[Route('/{id}', name: 'app_setting_delete', methods: ['POST'])]
     public function delete(Request $request, Setting $setting, EntityManagerInterface $entityManager): Response
     {

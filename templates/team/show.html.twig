@@ -30,9 +30,11 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_team_index') }}">back to list</a>
+    <div class="d-flex gap-2 mt-3">
+        <a href="{{ path('app_team_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
 
-    <a href="{{ path('app_team_edit', {'id': team.id}) }}">edit</a>
+        <a href="{{ path('app_team_edit', {'id': team.id}) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i> Modifier</a>
 
-    {{ include('team/_delete_form.html.twig') }}
+        {{ include('team/_delete_form.html.twig') }}
+    </div>
 {% endblock %}

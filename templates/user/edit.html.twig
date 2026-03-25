@@ -1,13 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Modifier « {{ user.email }} »{% endblock %}
+{% block title %}Modifier l'utilisateur « {{ user.email }} »{% endblock %}
 
 {% block body %}
-    <h1>Modifier « {{ user.email }} »</h1>
 
-    {{ include('user/_form.html.twig', {'button_label': 'Update'}) }}
+	<div class="alert alert-warning" role="alert">
+		<h4 class="alert-heading">Avertissement !</h4>
+		Pour des raisons de sécurité, il n'est pas possible de modifier le mot de passe des utilisateurs via cette page. Veuillez passer par la page d'<a href="{{ path('app_register') }}" class="alert-link">inscription</a> pour créer un nouvel utilisateur ou le <a href="{{ path('app_user_delete', {'id': user.id}) }}" class="alert-link" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')">supprimer</a> et en recréer un avec le même email si vous souhaitez changer le mot de passe d'un utilisateur existant.
+	</div>
 
-    <a href="{{ path('app_user_index') }}">retour</a>
+	<h1>Modifier l'utilisateur « {{ user.email }} »</h1>
 
-    {{ include('user/_delete_form.html.twig') }}
+	{{ include('user/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+	<div class="d-flex gap-2 mt-3">
+		<a href="{{ path('app_user_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+
+		{{ include('user/_delete_form.html.twig') }}
+	</div>
 {% endblock %}

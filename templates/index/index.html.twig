@@ -1,33 +1,25 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello IndexController!{% endblock %}
+{% block title %}Accueil{% endblock %}
+
+{% block stylesheets %}
+	{{ parent() }}
+{% endblock %}
 
 {% block body %}
-	<style>
-		.example-wrapper {
-			margin: 1em auto;
-			max-width: 800px;
-			width: 95%;
-			font: 18px / 1.5 sans-serif;
-		}
-		.example-wrapper code {
-			background: #F5F5F5;
-			padding: 2px 6px;
-		}
-	</style>
-
-	<div class="example-wrapper">
-		<h1>Hello
-			{{ controller_name }}! ✅</h1>
-
-		This friendly message is coming from:
-		<ul>
-			<li>Your controller at
-				<code>C:/Users/adrien/Documents/ProjetEnigma/src/Controller/IndexController.php</code>
-			</li>
-			<li>Your template at
-				<code>C:/Users/adrien/Documents/ProjetEnigma/templates/index/index.html.twig</code>
-			</li>
-		</ul>
+	<div class="jumbotron bg-white p-5 rounded shadow-sm border mb-4">
+		<h1 class="display-4 fw-bold text-primary">Bienvenue sur ProjetEnigma</h1>
+		<p class="lead mt-3">Ce jeu d'énigmes vous mettra au défi de résoudre des énigmes de différents types et thèmes.</p>
+		<hr class="my-4">
+		<p>Que vous soyez un amateur d'énigmes ou un expert, il y en a pour tous les goûts ! Prêt à relever le défi ?</p>
+		<p class="lead">
+			<a class="btn btn-sm btn-primary btn-lg mt-3 px-4 shadow-sm" href="{{ path('app_team_new') }}" role="button">
+				<i class="bi bi-play-fill"></i> Créer une équipe et commencer à jouer
+			</a>
+		</p>
 	</div>
+{% endblock %}
+
+{% block javascripts %}
+	{{ parent() }}
 {% endblock %}

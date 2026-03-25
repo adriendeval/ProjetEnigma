@@ -1,11 +1,24 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Créer un utilisateur{% endblock %}
+{% block title %}Nouvel utilisateur{% endblock %}
 
 {% block body %}
-    <h1>Créer un utilisateur</h1>
 
-    {{ include('user/_form.html.twig') }}
+	<div class="alert alert-warning" role="alert">
+		<h4 class="alert-heading">Avertissement !</h4>
+		Pour des raisons de sécurité, nous vous déconseillons d'utiliiser ce formulaire pour créer un nouvel utilisateur. Veuillez passer par la page d'<a href="{{ path('app_register') }}" class="alert-link">inscription</a>.
+	</div>
 
-    <a href="{{ path('app_user_index') }}">retour</a>
+	<h1>Nouvel utilisateur</h1>
+
+	<div class="alert alert-warning d-flex align-items-center" role="alert">
+		<i class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Warning:"></i>
+		<div>
+			Le champ "Mot de passe" est désactivé. Veuillez passer par la page d'<a href="{{ path('app_register') }}" class="alert-link">inscription</a>
+			pour créer un nouvel utilisateur.
+		</div>
+	</div>
+	{{ include('user/_form.html.twig') }}
+
+	<a href="{{ path('app_user_index') }}" class="btn btn-sm btn-secondary" title="Retour à la liste des utilisateurs">Retour</a>
 {% endblock %}

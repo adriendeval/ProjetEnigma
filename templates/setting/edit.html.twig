@@ -1,13 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Setting{% endblock %}
+{% block title %}Modifier le paramètre « {{ setting.name }} »{% endblock %}
 
 {% block body %}
-    <h1>Edit Setting</h1>
+    <h1>Modifier le paramètre « {{ setting.name }} »</h1>
 
-    {{ include('setting/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('setting/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
 
-    <a href="{{ path('app_setting_index') }}">back to list</a>
+    <div class="d-flex gap-2 mt-3">
+        <a href="{{ path('app_setting_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
 
-    {{ include('setting/_delete_form.html.twig') }}
+        {{ include('setting/_delete_form.html.twig') }}
+    </div>
 {% endblock %}

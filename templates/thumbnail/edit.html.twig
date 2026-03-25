@@ -1,13 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Thumbnail{% endblock %}
+{% block title %}Modifier l'image de thème « {{ thumbnail.image }} »{% endblock %}
 
 {% block body %}
-    <h1>Edit Thumbnail</h1>
+    <h1>Modifier l'image de thème « {{ thumbnail.image }} »</h1>
 
-    {{ include('thumbnail/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('thumbnail/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
 
-    <a href="{{ path('app_thumbnail_index') }}">back to list</a>
+    <div class="d-flex gap-2 mt-3">
+        <a href="{{ path('app_thumbnail_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
 
-    {{ include('thumbnail/_delete_form.html.twig') }}
+        {{ include('thumbnail/_delete_form.html.twig') }}
+    </div>
 {% endblock %}

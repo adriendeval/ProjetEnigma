@@ -1,13 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Enigma{% endblock %}
+{% block title %}Modifier l'énigme « {{ enigma.title }} »{% endblock %}
 
 {% block body %}
-    <h1>Edit Enigma</h1>
+    <h1>Modifier l'énigme « {{ enigma.title }} »</h1>
 
-    {{ include('enigma/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('enigma/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
 
-    <a href="{{ path('app_enigma_index') }}">back to list</a>
+    <div class="d-flex gap-2 mt-3">
+        <a href="{{ path('app_enigma_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
 
-    {{ include('enigma/_delete_form.html.twig') }}
+        {{ include('enigma/_delete_form.html.twig') }}
+    </div>
 {% endblock %}

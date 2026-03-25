@@ -18,9 +18,11 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_setting_index') }}">back to list</a>
+    <div class="d-flex gap-2 mt-3">
+        <a href="{{ path('app_setting_index') }}" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
 
-    <a href="{{ path('app_setting_edit', {'id': setting.id}) }}">edit</a>
+        <a href="{{ path('app_setting_edit', {'id': setting.id}) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i> Modifier</a>
 
-    {{ include('setting/_delete_form.html.twig') }}
+        {{ include('setting/_delete_form.html.twig') }}
+    </div>
 {% endblock %}

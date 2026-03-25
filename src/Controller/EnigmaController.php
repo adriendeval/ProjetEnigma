@@ -14,6 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/enigma')]
 final class EnigmaController extends AbstractController
 {
+    // Afficher la liste des énigmes
     #[Route(name: 'app_enigma_index', methods: ['GET'])]
     public function index(EnigmaRepository $enigmaRepository): Response
     {
@@ -22,6 +23,7 @@ final class EnigmaController extends AbstractController
         ]);
     }
 
+    // Créer une nouvelle énigme
     #[Route('/new', name: 'app_enigma_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -42,6 +44,7 @@ final class EnigmaController extends AbstractController
         ]);
     }
 
+    // Afficher les détails d'une énigme
     #[Route('/{id}', name: 'app_enigma_show', methods: ['GET'])]
     public function show(Enigma $enigma): Response
     {
@@ -50,6 +53,7 @@ final class EnigmaController extends AbstractController
         ]);
     }
 
+    // Modifier une énigme existante
     #[Route('/{id}/edit', name: 'app_enigma_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Enigma $enigma, EntityManagerInterface $entityManager): Response
     {
@@ -68,6 +72,7 @@ final class EnigmaController extends AbstractController
         ]);
     }
 
+    // Supprimer une énigme
     #[Route('/{id}', name: 'app_enigma_delete', methods: ['POST'])]
     public function delete(Request $request, Enigma $enigma, EntityManagerInterface $entityManager): Response
     {

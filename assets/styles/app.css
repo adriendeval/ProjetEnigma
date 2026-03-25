@@ -1,9 +1,27 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+* {
+    font-family: "Google Sans", sans-serif !important;
+}
+
 body {
     background-color: #ffffff;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+}
+
+:root {
+    --info-color: #2E86C1;
+    --info-color-accent: #5DADE2;
+    --success-color: #28B463;
+    --success-color-accent: #58D68D;
+    --warning-color: #F39C12;
+    --warning-color-accent: #F5B041;
+    --danger-color: #C0392B;
+    --danger-color-accent: #E74C3C;
 }
 
 .container {
@@ -27,4 +45,92 @@ footer {
     padding: 10px;
     text-align: center;
     margin-top: auto;
+}
+
+.spoiler {
+    filter: blur(5px);
+    cursor: not-allowed;
+
+    &:hover {
+        filter: none;
+    }
+}
+
+.action-link {
+    font-weight: 600;
+    text-decoration: none;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2rem;
+    transition: color 0.15s ease, opacity 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.action-link:hover,
+.action-link:focus {
+    opacity: 0.85;
+    text-decoration: underline;
+}
+
+.action-link-new {
+    color: #4f7c6b;
+    text-decoration-color: rgba(79, 124, 107, 0.35);
+}
+
+.action-link-new:hover,
+.action-link-new:focus {
+    color: #395e52;
+    text-decoration-color: rgba(57, 94, 82, 0.6);
+}
+
+.action-link-view {
+    color: #5f7287;
+    text-decoration-color: rgba(95, 114, 135, 0.35);
+}
+
+.action-link-view:hover,
+.action-link-view:focus {
+    color: #455466;
+    text-decoration-color: rgba(69, 84, 102, 0.6);
+}
+
+.action-link-edit {
+    color: #8a6a4d;
+    text-decoration-color: rgba(138, 106, 77, 0.35);
+}
+
+.action-link-edit:hover,
+.action-link-edit:focus {
+    color: #6f543e;
+    text-decoration-color: rgba(111, 84, 62, 0.6);
+}
+
+a.link-info {
+    color: var(--info-color) !important;
+
+    &:hover {
+        color: var(--info-color-accent) !important;
+    }
+}
+
+a.link-warning {
+    color: var(--warning-color) !important;
+
+    &:hover {
+        color: var(--warning-color-accent) !important;
+    }
+}
+
+a.link-success {
+    color: var(--success-color) !important;
+
+    &:hover {
+        color: var(--success-color-accent) !important;
+    }
+}
+
+a.link-danger {
+    color: var(--danger-color) !important;
+
+    &:hover {
+        color: var(--danger-color-accent) !important;
+    }
 }
