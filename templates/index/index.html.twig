@@ -2,24 +2,30 @@
 
 {% block title %}Accueil{% endblock %}
 
-{% block stylesheets %}
-	{{ parent() }}
-{% endblock %}
-
 {% block body %}
-	<div class="jumbotron bg-white p-5 rounded shadow-sm border mb-4">
-		<h1 class="display-4 fw-bold text-primary">Bienvenue sur ProjetEnigma</h1>
-		<p class="lead mt-3">Ce jeu d'énigmes vous mettra au défi de résoudre des énigmes de différents types et thèmes.</p>
-		<hr class="my-4">
-		<p>Que vous soyez un amateur d'énigmes ou un expert, il y en a pour tous les goûts ! Prêt à relever le défi ?</p>
-		<p class="lead">
-			<a class="btn btn-sm btn-primary btn-lg mt-3 px-4 shadow-sm" href="{{ path('app_team_new') }}" role="button">
-				<i class="bi bi-play-fill"></i> Créer une équipe et commencer à jouer
-			</a>
-		</p>
-	</div>
-{% endblock %}
+<div class="container mt-5 text-center">
+    <div class="p-5 bg-light rounded-3 shadow-sm border">
+        <h1 class="display-4 fw-bold">Jeu d'énigmes</h1>
+        <p class="lead mt-3">Lycée Notre-Dame de La Providence - Avranches</p>
+        <hr class="my-4">
 
-{% block javascripts %}
-	{{ parent() }}
+        {% if game %}
+            <h2>Thème : {{ game.title }}</h2>
+            <p>{{ game.welcomeMessage }}</p>
+
+            {% if game.status == 'waiting' %}
+                <a class="btn btn-primary btn-lg mt-3" href="{{ path('app_play_join') }}">Créer une équipe</a>
+            {% elseif game.status == 'playing' %}
+                <a class="btn btn-success btn-lg mt-3" href="{{ path('app_play_join') }}">Rejoindre la partie en cours</a>
+            {% endif %}
+        {% else %}
+            <div class="alert alert-info">
+                Aucune partie n'est actuellement configurée par un professeur. Veuillez patienter.
+            </div>
+            <script>
+                setTimeout(function(){ location.reload(); }, 5000);
+            </script>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

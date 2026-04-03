@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Classement Final{% endblock %}
+
+{% block body %}
+<div class="container mt-5 text-center">
+    <h1 class="display-4 fw-bold mb-5">Classement Final</h1>
+
+    <div class="row justify-content-center align-items-end mb-5">
+        {% set top3 = teams|slice(0, 3) %}
+
+        {# Second #}
+        {% if top3|length >= 2 %}
+        <div class="col-4 col-md-3 px-1">
+            <div class="card border-0 shadow text-center pb-0 bg-light">
+                <div class="card-body">
+                    {% if top3[1].avatar %}<img src="{{ asset('uploads/avatars/' ~ top3[1].avatar.filename) }}" width="60" class="mb-2">{% endif %}
+                    <h5 class="card-title fw-bold text-truncate">{{ top3[1].name }}</h5>
+                    {% set diff = top3[1].finishedAt.timestamp - game.startedAt.timestamp %}
+                    <p class="mb-0 text-muted small">{{ (diff / 60)|round(0, 'floor') }}m {{ diff % 60 }}s</p>
+                </div>
+                <div class="bg-secondary text-white py-3 rounded-bottom mt-2" style="height: 120px;">
+                    <h2 class="fw-bold">2</h2>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {# First #}
+        {% if top3|length >= 1 %}
+        <div class="col-4 col-md-3 px-1 z-1">
+            <div class="card border-0 shadow text-center pb-0" style="background-color: #fff9e6;">
+                <div class="card-body">
+                    <i class="bi bi-star-fill text-warning fs-3 position-absolute top-0 start-50 translate-middle-x mt-n3"></i>
+                    {% if top3[0].avatar %}<img src="{{ asset('uploads/avatars/' ~ top3[0].avatar.filename) }}" width="80" class="mb-2">{% endif %}
+                    <h4 class="card-title fw-bold text-truncate">{{ top3[0].name }}</h4>
+                    {% set diff = top3[0].finishedAt.timestamp - game.startedAt.timestamp %}
+                    <p class="mb-0 text-muted">{{ (diff / 60)|round(0, 'floor') }}m {{ diff % 60 }}s</p>
+                </div>
+                <div class="bg-warning text-dark py-4 rounded-bottom mt-2" style="height: 150px;">
+                    <h1 class="fw-bold display-5">1</h1>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {# Third #}
+        {% if top3|length >= 3 %}
+        <div class="col-4 col-md-3 px-1">
+            <div class="card border-0 shadow text-center pb-0" style="background-color: #fdf5e6;">
+                <div class="card-body">
+                    {% if top3[2].avatar %}<img src="{{ asset('uploads/avatars/' ~ top3[2].avatar.filename) }}" width="50" class="mb-2">{% endif %}
+                    <h6 class="card-title fw-bold text-truncate">{{ top3[2].name }}</h6>
+                    {% set diff = top3[2].finishedAt.timestamp - game.startedAt.timestamp %}
+                    <p class="mb-0 text-muted small" style="font-size: 0.75rem;">{{ (diff / 60)|round(0, 'floor') }}m {{ diff % 60 }}s</p>
+                </div>
+                <div class="text-white py-2 rounded-bottom mt-2" style="height: 100px; background-color: #cd7f32;">
+                    <h3 class="fw-bold">3</h3>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if teams|length > 3 %}
+    <h4 class="mt-5 mb-4 text-start border-bottom pb-2">Suite du classement</h4>
+    <div class="list-group list-group-flush text-start shadow-sm mb-5">
+        {% for t in teams[3:] %}
+            <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                <div class="d-flex align-items-center">
+                    <span class="badge bg-secondary rounded-pill me-3" style="width: 30px;">{{ loop.index + 3 }}</span>
+                    {% if t.avatar %}<img src="{{ asset('uploads/avatars/' ~ t.avatar.filename) }}" width="30" class="me-3">{% endif %}
+                    <span class="fw-bold">{{ t.name }}</span>
+                </div>
+                {% set diff = t.finishedAt.timestamp - game.startedAt.timestamp %}
+                <span class="text-muted">{{ (diff / 60)|round(0, 'floor') }}m {{ diff % 60 }}s</span>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="mt-5 text-muted small">
+        <p>Merci d'avoir participé à cette activité découverte !</p>
+    </div>
+</div>
+
+<script>
+    // Auto-refresh the podium every 5 seconds to see new teams arriving
+    setTimeout(function() {
+        location.reload();
+    }, 5000);
+</script>
+{% endblock %}
