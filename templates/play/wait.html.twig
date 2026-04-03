@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}En attente{% endblock %}
+
+{% block body %}
+<div class="container mt-5 text-center">
+    <div class="p-5 bg-light rounded-3 shadow-sm border">
+        <h2>Équipe : {{ team.name }}</h2>
+        {% if team.avatar %}
+            <img src="{{ asset('uploads/avatars/' ~ team.avatar.filename) }}" alt="Avatar" width="100" class="my-3">
+        {% endif %}
+
+        <h4 class="mt-4 text-warning">En attente du professeur...</h4>
+        <p class="lead">Le jeu va bientôt commencer ! Gardez cette page ouverte.</p>
+
+        <div class="spinner-border text-primary mt-3" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Poll the server every 3 seconds to check if the game has started
+    setInterval(function() {
+        fetch('{{ path('app_play_wait') }}', { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(response => {
+                if (response.redirected) {
+                    window.location.href = response.url;
+                } else {
+                    return response.text();
+                }
+            })
+            .then(html => {
+                // If the response contains the enigma page, redirect manually
+                if (html && html.indexOf('app_play_enigma') !== -1) {
+                    window.location.reload();
+                }
+            });
+    }, 3000);
+</script>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer une équipe{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-4">Créer une équipe</h2>
+                    {{ form_start(form) }}
+                        {{ form_row(form.name, {'label': 'Nom de votre équipe', 'attr': {'class': 'form-control mb-3'}}) }}
+
+                        <div class="mb-3">
+                            {{ form_label(form.avatar, 'Choisissez un avatar') }}
+                            {{ form_widget(form.avatar, {'attr': {'class': 'form-select'}}) }}
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button class="btn btn-primary btn-lg" type="submit">Valider et Attendre</button>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

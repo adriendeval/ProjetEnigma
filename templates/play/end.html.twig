@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fin du jeu{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-primary">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2><i class="bi bi-trophy-fill text-warning"></i> Vous avez terminé toutes les énigmes !</h2>
+                </div>
+                <div class="card-body p-5 text-center">
+                    {% for message in app.flashes('error') %}
+                        <div class="alert alert-danger">{{ message }}</div>
+                    {% endfor %}
+
+                    <p class="lead mb-4">Pour valider votre chrono et accéder au classement, vous devez reconstituer le code secret final en assemblant tous les morceaux obtenus lors des énigmes (dans l'ordre).</p>
+
+                    <form method="post" action="{{ path('app_play_end') }}">
+                        <div class="form-floating mb-4">
+                            <input type="text" class="form-control form-control-lg text-center font-monospace" id="final_code" name="final_code" placeholder="Entrez le code complet" required autocomplete="off" autofocus style="letter-spacing: 2px;">
+                            <label for="final_code">Code secret final</label>
+                        </div>
+                        <button class="btn btn-success btn-lg px-5 py-3 rounded-pill fw-bold" type="submit">Valider mon code et voir le classement</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

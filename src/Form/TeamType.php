@@ -35,13 +35,12 @@ class TeamType extends AbstractType
                     'placeholder' => 'Sélectionnez un avatar',
                 ],
             ])
-            ->add('game', EntityType::class, [
-                'class' => Game::class,
-                'choice_label' => 'title',
-                'label' => 'Thème',
-                'help' => 'Sélectionnez le thème que vous souhaitez',
-            ])
-        ;
+            // ->add('game', EntityType::class, [
+                // 'class' => Game::class,
+                // 'choice_label' => 'title',
+                // 'label' => 'Thème',
+                // 'help' => 'Sélectionnez le thème que vous souhaitez',
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

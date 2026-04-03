@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Énigme - {{ enigma.title }}{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">{{ enigma.title }}</h3>
+            <span class="badge bg-light text-primary">Équipe: {{ team.name }}</span>
+        </div>
+        <div class="card-body p-4">
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
+
+            <div class="mb-4 text-center">
+                <p class="lead">{{ enigma.instruction|nl2br }}</p>
+                <p class="text-muted small">Faites glisser les éléments pour les remettre dans le bon ordre.</p>
+            </div>
+
+            {% set items = enigma.content.items|default([]) %}
+            <ul id="sortable-list" class="list-group mb-4">
+                {% for item in items %}
+                    <li class="list-group-item d-flex align-items-center sortable-item bg-light cursor-grab" data-id="{{ item.id }}">
+                        <i class="bi bi-grip-vertical me-3 text-muted"></i>
+                        <span class="fw-bold">{{ item.text }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <form method="post" action="{{ path('app_play_enigma') }}" id="order-form" class="text-center">
+                <input type="hidden" name="answer" id="answer-input" value="">
+                <button type="submit" class="btn btn-primary btn-lg px-5">Valider l'ordre</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('sortable-list');
+        var sortable = Sortable.create(el, {
+            animation: 150,
+            ghostClass: 'bg-info'
+        });
+
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            var order = [];
+            el.querySelectorAll('.sortable-item').forEach(function(item) {
+                order.push(item.getAttribute('data-id'));
+            });
+            document.getElementById('answer-input').value = JSON.stringify(order);
+        });
+    });
+</script>
+
+<style>
+    .cursor-grab { cursor: grab; }
+    .cursor-grab:active { cursor: grabbing; }
+</style>
+{% endblock %}
